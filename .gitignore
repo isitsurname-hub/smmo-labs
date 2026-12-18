@@ -1,0 +1,11 @@
+.idea/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+credentials/
+.codex/
+.env
+.env.*
+*.pyc
+/ML_*.pptx
+/lab2/%D0*

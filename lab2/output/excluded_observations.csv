@@ -1,0 +1,3 @@
+﻿source_row,id,source,price_rub,issue,ram_gb,storage_gb,screen_size_inch,cpu_rate,gpu_rate,panel_class_ord,cpu_brand,gpu_type,os,category
+134,206,M.Video,48000,cpu_rate,16,512,15.6,,393,1,AMD,discrete_amd,Windows 11,office
+154,207,M.Video,129999,cpu_rate,16,512,15.6,,11937,1,AMD,discrete_nvidia,Windows 11,gaming
