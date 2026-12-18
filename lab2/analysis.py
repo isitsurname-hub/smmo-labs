@@ -224,36 +224,50 @@ def factor_tests(model):
     return factors.set_index("factor")
 
 
+def extra_groups(extra_table):
+    ordered = extra_table.sort_values("distance", kind="stable")
+    cut = (len(ordered) + 1) // 2
+    parts = (ordered.iloc[:cut], ordered.iloc[cut:])
+    if len(parts[1]) < 2:
+        raise ValueError("Для сравнения дисперсий нужны хотя бы две точки в каждой группе Extra.")
+    rows = []
+    for part in parts:
+        z = part.z
+        variance = 0.0 if z.min() == z.max() else z.var(ddof=1)
+        rows.append((len(z), part.distance.min(), part.distance.max(), z.mean(), variance, len(z) - 1))
+    summary = pd.DataFrame(rows, index=pd.Index([1, 2], name="group"),
+                           columns=["n", "d_min", "d_max", "z_mean", "variance", "df"])
+    return tuple(part.z for part in parts), summary
+
+
+def extra_f_test(groups):
+    high, low = groups.sort_values("variance", ascending=False, kind="stable").itertuples()
+    df1, df2 = high.df, low.df
+    critical = stats.f.isf(ALPHA / 2, df1, df2)
+    if low.variance == 0:
+        # При двух константах отношение 0/0 не определено.
+        value, p = (np.nan, np.nan) if high.variance == 0 else (np.inf, 0.0)
+    else:
+        value = high.variance / low.variance
+        p = 2 * min(stats.f.cdf(value, df1, df2), stats.f.sf(value, df1, df2))
+    return value, critical, p, df1, df2
+
+
 def hypothesis_tests(model, s0, f0, groups):
     d1 = model.p - 1
     f_reg = (model.ss_reg / d1) / model.s2
     np.testing.assert_allclose(f_reg, model.ols.fvalue)
     # Номинальная шкала: отношение имело бы F-распределение при общей дисперсии.
     f_compare = model.s2 / s0
-    # Однородность проверяем отдельно по фактическим ценам при одинаковых факторах.
-    variance = groups.loc[groups.n == 2, "Si2"]
-    k = len(variance)
-    cochran = variance.max() / variance.sum()
-    f_cut = stats.f.isf(ALPHA / k, 1, k - 1)
-    critical = f_cut / (f_cut + k - 1)
-    p_upper = min(1.0, k * stats.beta.sf(cochran, 0.5, (k - 1) / 2))
-    np.testing.assert_allclose(critical, stats.beta.isf(ALPHA / k, 0.5, (k - 1) / 2))
-    # Для всех групп с повторами ln(0) не определён. Отдельно проверяем группы
-    # с тремя и более предложениями, без отбора по величине дисперсии.
-    large = groups.loc[groups.n >= 3]
-    bdf = len(large) - 1
-    bartlett, bp = stats.bartlett(*large.log_prices)
     tests = pd.DataFrame(
         [(f_reg, stats.f.isf(ALPHA, d1, model.df), stats.f.sf(f_reg, d1, model.df), d1, model.df),
          (f_compare, stats.f.isf(ALPHA, model.df, f0), np.nan, model.df, f0),
-         (cochran, critical, p_upper, 1, k - 1),
-         (bartlett, stats.chi2.isf(ALPHA, bdf), bp, bdf, np.nan)],
+         extra_f_test(groups)],
         columns=["statistic", "critical", "p_or_upper_bound", "df1", "df2"],
-        index=["F_regression", "F_scale_comparison", "Cochran", "Bartlett_n_ge_3"],
+        index=["F_regression", "F_scale_comparison", "F_extra"],
     )
     tests["alpha"] = ALPHA
-    tests["scope"] = ["train", "nominal_only_overlapping_samples",
-                      "extra_two_log_prices", "extra_three_or_more_log_prices"]
+    tests["scope"] = ["train", "nominal_only_overlapping_samples", "extra_distance_two_sided"]
     return tests
 
 
@@ -265,12 +279,7 @@ def calculate():
     model = fit_model(split)
     assert model.n == len(levels) - len(split.test)
     extra_table, s0, f0 = extra_variance(split, model)
-    groups = split.counts.loc[split.extra].rename("n").to_frame()
-    groups = groups.loc[groups.n >= 2].copy()
-    groups["log_prices"] = prices.loc[groups.index].map(np.log)
-    groups["Si2"] = groups.log_prices.map(lambda z: np.var(z, ddof=1))
-    for z, v in groups.loc[groups.n == 2, ["log_prices", "Si2"]].itertuples(index=False):
-        np.testing.assert_allclose(v, (z[0] - z[1]) ** 2 / 2)
+    group_z, groups = extra_groups(extra_table)
     center = near_origin(split, model, model.s2, model.df)
     library = model.ols.get_prediction(split.design.loc[center.index]).summary_frame(alpha=ALPHA)
     np.testing.assert_allclose(
@@ -307,7 +316,8 @@ def calculate():
     assert len(accounting) == len(raw) and accounting["source_row"].is_unique
     return SimpleNamespace(
         raw=raw, offers=offers, excluded=excluded, levels=levels, prices=prices, split=split,
-        model=model, extra_table=extra_table, groups=groups, s0=s0, f0=f0, center=center, metrics=metrics,
+        model=model, extra_table=extra_table, groups=groups, group_z=group_z,
+        s0=s0, f0=f0, center=center, metrics=metrics,
         coefficients=coefficients, lecture_cov=lecture_cov, lecture_center=lecture_center,
         lecture_coefficients=lecture_coefficients, factors=factors, tests=tests, predictions=predictions,
         residuals=residuals, accounting=accounting,
@@ -337,8 +347,7 @@ def save_tables(result):
         "lecture_coefficients": result.lecture_coefficients,
         "predictions": result.predictions,
         "extra_s0": result.extra_table,
-        "replicates_s0": result.groups[["n", "Si2"]].assign(
-            cochran=result.groups.n.eq(2), bartlett=result.groups.n.ge(3), used_for_s0=False),
+        "extra_groups": result.groups,
         "s0_summary": pd.DataFrame([{"n0": len(result.extra_table), "z_mean": result.extra_table.z.mean(), "f0": result.f0, "S0_squared": result.s0}]),
         "origin_interval": result.center,
         "lecture_origin_interval": result.lecture_center,

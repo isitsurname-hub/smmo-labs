@@ -197,19 +197,29 @@ def factor_tests(r):
     return save(fig, "factor_tests")
 
 
-def cochran(r):
-    fig, ax = plt.subplots(figsize=(8.8, 3.5), layout="constrained")
-    v = r.groups.loc[r.groups.n == 2, "Si2"]
-    row = r.tests.loc["Cochran"]
-    values = np.sort(v / v.sum())
-    ax.bar(np.arange(1, len(v) + 1), values, color=TEAL, width=0.78)
-    ax.axhline(row["critical"], color=RED, ls="--", label=f"Порог = {row['critical']:.4f}")
-    ax.annotate(f"G = {row['statistic']:.4f}", (len(v), values[-1]),
-                xytext=(-3, 10), textcoords="offset points", ha="right")
-    ax.set(title="Критерий Кокрена для конфигураций с двумя ценами", xlabel="Порядковый номер после сортировки дисперсий",
-           ylabel="Доля суммы групповых дисперсий", ylim=(0, 1.16 * max(values[-1], row["critical"])))
-    ax.legend(loc="upper left")
-    return save(fig, "cochran")
+def extra_variances(r):
+    fig, axes = plt.subplots(2, 2, figsize=(10, 7), layout="constrained")
+    labels = ["1 · Ближе к нулю", "2 · Дальше от нуля"]
+    colors = [TEAL, BLUE]
+    ax = axes[0, 0]
+    boxes = ax.boxplot(r.group_z, patch_artist=True, medianprops={"color": ORANGE, "lw": 2})
+    for box, color in zip(boxes["boxes"], colors):
+        box.set(facecolor=color, alpha=.55)
+    ax.set_xticks([1, 2], labels)
+    ax.set(title="Разброс отклика в Extra", ylabel="Логарифм медианной цены")
+    ax = axes[0, 1]
+    v = r.groups.variance
+    bars = ax.bar(labels, v, color=colors, width=.6)
+    ax.bar_label(bars, fmt="%.5f", padding=3)
+    ax.set(title="Выборочные дисперсии", ylabel="Дисперсия, лог-ед.²",
+           ylim=(0, 1.2 * v.max() or 1))
+    for ax, z, label, color in zip(axes[1], r.group_z, labels, colors):
+        theory, ordered = stats.probplot(z, dist="norm", fit=False)
+        slope, shift = np.polyfit(theory, ordered, 1)
+        ax.scatter(theory, ordered, s=22, alpha=.75, color=color)
+        ax.plot(theory, slope * theory + shift, "--", color=RED)
+        ax.set(title=f"Q–Q график · {label}", xlabel="Квантили N(0, 1)", ylabel="Квантили отклика")
+    return save(fig, "extra_variances")
 
 
 def residuals(r):

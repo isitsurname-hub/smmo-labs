@@ -5,11 +5,11 @@
 | Работа | Отчёт | Данные и результаты |
 |---|---|---|
 | ЛР №1. Построение модели | [Код логарифмической модели](lab1/src/modeling.py) · [Сохранённые метрики](lab1/output/target/regression_metrics.csv) | `lab1/data`, `lab1/output/target`, `lab1/output/design` |
-| ЛР №2. Проверка гипотез | [report.ipynb](lab2/report.ipynb) · [report.md](lab2/report.md) · [Версия для запуска](lab2/СММО_ЛР2_отчет_для_запуска.ipynb) | `lab2/output` |
+| ЛР №2. Проверка гипотез | [Автономный HTML](lab2/report.html) · [report.ipynb](lab2/report.ipynb) · [report.md](lab2/report.md) · [Версия для запуска](lab2/СММО_ЛР2_отчет_для_запуска.ipynb) | `lab2/output` |
 
 ЛР №2 разделяет 557 конфигураций на Train (447) и Test (110) с seed 42. После стандартизации по Train выбираются 60 ближайших к нулю обучающих точек по норме 18 регрессоров без константы. В таблицах основной выборке соответствует столбец split, принадлежности к Extra — is_extra. Строки Extra входят в МНК один раз.
 
-[Расчёт S₀²](lab2/output/extra_s0.csv) использует выборочную дисперсию логарифмов медианных цен Extra. [Дисперсии повторных предложений](lab2/output/replicates_s0.csv) используются отдельно для проверки однородности. Сравнение остаточной дисперсии с S₀² по Фишеру условно из-за пересечения данных и различий факторов в Extra.
+[Расчёт S₀²](lab2/output/extra_s0.csv) использует выборочную дисперсию логарифмов медианных цен Extra. Для проверки однородности по двустороннему критерию Фишера те же отклики делятся на [две группы по 30 точек](lab2/output/extra_groups.csv) по расстоянию до нуля. Сравнение остаточной дисперсии с S₀² по Фишеру условно из-за пересечения данных и различий факторов в Extra.
 
 В ноутбуке ЛР №2 сохранены результаты выполненных ячеек. Для пересчёта выполните все ячейки сверху вниз. ЛР №2 читает локальный CSV и сверяет кодирование с матрицами ЛР №1. Расчёт выполняется независимо от запуска ЛР №1. Подготовка к защите собрана в [конспекте](DEFENSE.md).
 
@@ -17,11 +17,11 @@
 
 ## Экспорт ноутбуков
 
-Из корня проекта в PowerShell выполните:
+Для пересборки автономного HTML из выполненной развёрнутой версии ЛР №2 запустите в PowerShell из корня проекта следующие команды. Формулы и графики встроены в файл. Для перехода по ссылкам на CSV сохраните рядом каталог `output`.
 
 ```powershell
 .\lab1\.venv\Scripts\python.exe -m pip install -r requirements-notebook.txt
-.\lab1\.venv\Scripts\python.exe -m nbconvert --to html lab2/report.ipynb
+.\lab1\.venv\Scripts\python.exe -B lab2\export_html.py
 ```
 
-Для Markdown или Python замените `html` на `markdown` или `python`. Для прямого экспорта с `--to pdf` нужны Pandoc и XeLaTeX. [Документация nbconvert](https://nbconvert.readthedocs.io/en/stable/install.html).
+Для экспорта основного ноутбука в другие форматы используйте `nbconvert`, например `.\lab1\.venv\Scripts\python.exe -m nbconvert --to markdown lab2/report.ipynb`. Для прямого экспорта с `--to pdf` нужны Pandoc и XeLaTeX. [Документация nbconvert](https://nbconvert.readthedocs.io/en/stable/install.html).
