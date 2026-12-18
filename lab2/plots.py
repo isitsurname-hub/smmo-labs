@@ -33,14 +33,17 @@ def workflow(r):
     boxes = [
         (0.09, 0.50, f"CSV ЛР №1\n{len(r.raw)} предложений", BLUE),
         (0.32, 0.50, f"Проверка и группировка\n{len(r.levels)} конфигураций", BLUE),
-        (0.59, 0.81, f"Обучение · {len(r.split.train)}\nСтандартизация и МНК", BLUE),
-        (0.59, 0.50, f"Тест · {len(r.split.test)}\nОценка прогноза", ORANGE),
-        (0.59, 0.19, f"Повторы · {len(r.split.extra)}\nДве цены на точку", TEAL),
-        (0.87, 0.81, "G, C, коэффициенты\nи остатки", BLUE),
-        (0.87, 0.50, "R², MSE,\nRMSE и MAE", ORANGE),
-        (0.87, 0.19, "S₀², Кокрен и\nусловные интервалы", TEAL),
+        (0.59, 0.50, f"Обучение · {len(r.split.train)}\nСтандартизация и МНК", BLUE),
+        (0.59, 0.81, f"Тест · {len(r.split.test)}\nОценка прогноза", ORANGE),
+        (0.59, 0.19, f"Extra · {len(r.split.extra)} из Train\nБлижайшие к нулю", TEAL),
+        (0.87, 0.50, "G, C, коэффициенты\nи остатки", BLUE),
+        (0.87, 0.81, "R², MSE,\nRMSE и MAE", ORANGE),
+        (0.87, 0.19, "S₀² и условные\nинтервалы", TEAL),
     ]
-    edges = [(0, 1), (1, 2), (1, 3), (1, 4), (2, 5), (3, 6), (4, 7)]
+    edges = [(0, 1), (1, 2), (1, 3), (2, 5), (3, 6), (4, 7)]
+    ax.set(xlim=(0, 1), ylim=(0, 1))
+    ax.annotate("", (.59, .29), (.59, .40),
+                arrowprops={"arrowstyle": "->", "color": "#64748B", "lw": 1.4})
     for left, right in edges:
         x1, y1, *_ = boxes[left]
         x2, y2, *_ = boxes[right]
@@ -59,7 +62,7 @@ def samples(r):
     counts = [len(ids) for ids in d.samples.values()]
     bars = axes[0].bar(labels, counts, color=SPLIT_COLORS)
     axes[0].bar_label(bars, padding=3)
-    axes[0].set(title="Разделение по конфигурациям", ylabel="Количество конфигураций",
+    axes[0].set(title="Обучение, тест и подмножество обучения", ylabel="Количество конфигураций",
                 ylim=(0, 1.17 * max(counts)))
     frequencies = d.counts.value_counts().sort_index()
     bars = axes[1].bar(frequencies.index, frequencies, color=BLUE)
@@ -74,10 +77,10 @@ def extra_sampling(r):
     fig, ax = plt.subplots(figsize=(10.5, 2.4), layout="constrained")
     ax.axis("off")
     steps = [
-        f"{r.split.counts.ge(2).sum()} конфигурации\nс двумя и более ценами",
-        "Страты\nКвартиль цены × категория",
-        f"{len(r.split.extra)} конфигураций\nПропорциональные квоты",
-        "120 предложений\nДве случайные цены на ID",
+        f"Обучение\n{len(r.split.train)} конфигураций",
+        "18 регрессоров\nбез константы",
+        "Сортировка\nпо расстоянию до 0",
+        f"Extra · {len(r.split.extra)} точек\nот {r.extra_table.distance.min():.4f} до {r.extra_table.distance.max():.4f}",
     ]
     xs = np.linspace(0.11, 0.88, 4)
     for left, right in zip(xs[:-1], xs[1:]):
@@ -117,14 +120,14 @@ def predictions(r):
 
 def replicate_variances(r):
     fig, ax = plt.subplots(figsize=(9, 3.8), layout="constrained")
-    v = r.pairs["Si2"]
+    v = r.extra_table.squared
     position = np.arange(1, len(v) + 1)
-    ax.plot(position, v, "o", ms=4, color=TEAL, label="Дисперсия пары Sᵢ²")
-    ax.axhline(r.s0, color=ORANGE, ls="--", label=f"Среднее S₀² = {r.s0:.5f}")
+    ax.plot(position, v, "o", ms=4, color=TEAL, label="Квадрат отклонения от среднего")
+    ax.axhline(r.s0, color=ORANGE, ls="--", label=f"S₀² = {r.s0:.5f}")
     ax.annotate(f"ID {v.idxmax()}", (position[v.argmax()], v.max()),
                 xytext=(16, -3), textcoords="offset points")
-    ax.set(title="Разброс между двумя ценами в каждой конфигурации",
-           xlabel="Номер конфигурации в таблице расчёта", ylabel="Дисперсия, лог-ед.²")
+    ax.set(title="Отклонения логарифмов медианных цен в Extra",
+           xlabel="Номер точки по возрастанию расстояния до нуля", ylabel="Квадрат отклонения, лог-ед.²")
     ax.set_ylim(bottom=-0.004)
     ax.legend()
     return save(fig, "replicate_variances")
@@ -150,7 +153,7 @@ def hypotheses(r):
         ax.axvline(critical, color=RED, ls="--", label=f"Порог = {critical:.3f}")
         ax.axvspan(critical, max(value, critical) * 1.15, color=RED, alpha=.11)
         ax.set(title=title, xlabel="Статистика F, отношение дисперсий",
-               xlim=(min(1, critical * .95), max(value, critical) * 1.15),
+               xlim=(min(1, value * .90, critical * .95), max(value, critical) * 1.15),
                yticks=[], xscale="log")
         ax.legend(loc="upper left", fontsize=8)
     return save(fig, "hypotheses")
@@ -196,14 +199,14 @@ def factor_tests(r):
 
 def cochran(r):
     fig, ax = plt.subplots(figsize=(8.8, 3.5), layout="constrained")
-    v = r.pairs["Si2"]
+    v = r.groups.loc[r.groups.n == 2, "Si2"]
     row = r.tests.loc["Cochran"]
     values = np.sort(v / v.sum())
     ax.bar(np.arange(1, len(v) + 1), values, color=TEAL, width=0.78)
     ax.axhline(row["critical"], color=RED, ls="--", label=f"Порог = {row['critical']:.4f}")
     ax.annotate(f"G = {row['statistic']:.4f}", (len(v), values[-1]),
-                xytext=(-13, -15), textcoords="offset points", ha="right")
-    ax.set(title="Критерий Кокрена", xlabel="Порядковый номер после сортировки дисперсий",
+                xytext=(-3, 10), textcoords="offset points", ha="right")
+    ax.set(title="Критерий Кокрена для конфигураций с двумя ценами", xlabel="Порядковый номер после сортировки дисперсий",
            ylabel="Доля суммы групповых дисперсий", ylim=(0, 1.16 * max(values[-1], row["critical"])))
     ax.legend(loc="upper left")
     return save(fig, "cochran")

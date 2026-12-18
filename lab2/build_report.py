@@ -1,7 +1,9 @@
-"""Выполняет report.ipynb и экспортирует тот же вывод в report.md."""
+"""Выполняет оба ноутбука и экспортирует вывод report.ipynb в report.md."""
+import base64
 import os
 from pathlib import Path
 import tempfile
+from urllib.parse import quote
 
 import nbformat as nb
 from nbclient import NotebookClient
@@ -25,7 +27,7 @@ section(r"""
 
 ## Схема работы
 
-Конфигурация — сочетание десяти исходных факторов. Все цены одной конфигурации принадлежат одной выборке. [Код и выполненные ячейки](report.ipynb).
+Конфигурация — сочетание десяти исходных факторов. Все цены одной конфигурации попадают вместе в обучение или тест. Дополнительная выборка Extra входит в обучение. [Код и выполненные ячейки](report.ipynb).
 """)
 
 code("""
@@ -70,7 +72,7 @@ section(r"""
 
 $$x_{ij}=\frac{u_{ij}-\mu_{j,\text{train}}}{\sigma_{j,\text{train}}}.$$
 
-Стандартизируем шесть числовых и порядковых признаков по обучению, индикаторы кодируем 0/1. Опорные уровни — AMD для CPU, discrete_amd для GPU, DOS для ОС и business для категории. Apple CPU и macOS имеют общий индикатор. Единственный Windows 10 закреплён в обучении. Для оценки $S_0^2$ берём случайные пары внутри страт «квартиль медианной цены × категория». Seed разделения — 42.
+Стандартизируем шесть числовых и порядковых признаков по обучению, индикаторы кодируем 0/1. Опорные уровни — AMD для CPU, discrete_amd для GPU, DOS для ОС и business для категории. Apple CPU и macOS имеют общий индикатор. Единственный Windows 10 закреплён в обучении. После разделения выбираем в обучении 60 точек с наименьшими расстояниями $d_i=\sqrt{\sum_{j=1}^{18}x_{ij}^2}$. Нуль соответствует средним обучающим значениям и опорным категориям. Константа, цены и число предложений в отборе не участвуют. Seed разделения — 42.
 """)
 
 code("""
@@ -86,18 +88,18 @@ text(f"ОЗУ в плане: ({levels.ram_gb:g} − {mu:.3f}) / {sd:.3f} = **{x.
      f"Единичные индикаторы: {', '.join(active)}. Остальные равны 0. "
      f"Медиана цен для ID {idx} равна **{rub(d.medians[idx])} руб.**, отклик — **{m.z[idx]:.4f}**.")
 table(["Выборка", "Конфигураций", "Цен в расчёте"], [
-    [SPLIT_NAMES[key], len(ids), d.counts.loc[ids].sum() if key != "extra" else len(d.selected)]
+    [SPLIT_NAMES[key], len(ids), d.counts.loc[ids].sum()]
     for key, ids in d.samples.items()
 ])
 figure(plots.samples(r))
 text(f"Из {len(r.raw)} предложений исключены {len(r.excluded)} с пропуском cpu_rate "
      f"(строки {', '.join(map(str, r.excluded.source_row))}, без заголовка). "
-     f"В дополнительной выборке {d.counts.loc[d.extra].sum() - len(d.selected)} цен сверх лимита двух на ID. "
+     f"Все {len(d.extra)} точек Extra входят в обучение. "
      f"В обучении по одной медиане на каждую из {m.n} конфигураций.")
 """, "samples")
 
 section("""
-[Уровни](output/matrix_levels.csv) · [Планирование](output/matrix_planning.csv) · [Результаты](output/matrix_results.csv) · [Учёт строк](output/observation_accounting.csv) · [Исключения](output/excluded_observations.csv) · [ID обучения](output/train_ids.csv) · [ID теста](output/test_ids.csv) · [ID повторов](output/extra_ids.csv) · [Стандартизация](output/standardization.csv)
+[Уровни](output/matrix_levels.csv) · [Планирование](output/matrix_planning.csv) · [Результаты](output/matrix_results.csv) · [Учёт строк](output/observation_accounting.csv) · [Исключения](output/excluded_observations.csv) · [ID обучения](output/train_ids.csv) · [ID теста](output/test_ids.csv) · [ID Extra](output/extra_ids.csv) · [Стандартизация](output/standardization.csv)
 """)
 
 section(r"""
@@ -144,29 +146,29 @@ section("""
 section(r"""
 ## 4. Дисперсия ошибки измерения
 
-ML_3, слайд 2, оценивает $S_0^2$ по отклонениям внутри параллельных наблюдений либо по отдельным повторам в одной точке. Здесь используем 60 отдельных конфигураций по две цены. Логарифмируем каждую цену до расчёта дисперсии.
+Используем формулу для дополнительной выборки (ML_3, слайд 2). Для каждой точки берём тот же отклик, что и в уравнении регрессии. Находим среднее по $n_0$ ближайшим обучающим конфигурациям и сумму квадратов отклонений:
 
 $$
-\bar z_i=\frac{z_{i1}+z_{i2}}2,\quad S_i^2=\frac{(z_{i1}-z_{i2})^2}{2},\quad
-S_0^2=\frac{\sum_iS_i^2}{N_0},\quad f_0=N_0(2-1).
+\bar z_0=\frac{1}{n_0}\sum_{i\in Extra} z_i,\quad
+S_0^2=\frac{\sum_{i\in Extra}(z_i-\bar z_0)^2}{n_0-1},\quad f_0=n_0-1.
 $$
 """)
 
 code("""
-pair = r.pairs.loc[r.pairs.Si2.gt(0)].iloc[0]
-table(["ID", "Цена 1, руб.", "Цена 2, руб.", "ln цены 1", "ln цены 2", "Средний ln"],
-      [[pair.name, rub(pair.y_1_rub), rub(pair.y_2_rub),
-        f"{pair.z_1:.5f}", f"{pair.z_2:.5f}", f"{pair.z_mean:.5f}"]])
-text(f"Отклонения от среднего **{pair.d_1:+.5f}** и **{pair.d_2:+.5f}**. "
-     f"$S_i^2$ ≈ {pair.d_1_squared:.8f} + {pair.d_2_squared:.8f} ≈ **{pair.Si2:.8f}**. "
-     f"$S_0^2$ = {r.pairs.Si2.sum():.6f} / {len(r.pairs)} = **{r.s0:.8f}** лог-ед.², "
-     f"$f_0$ = **{r.f0}**.")
+a = r.extra_table
+table(["ID", "Расстояние", "Медиана, руб.", "Отклик", "Отклонение", "Квадрат"],
+      [[i, f"{v.distance:.6f}", rub(v.median_rub), f"{v.z:.5f}", f"{v.deviation:+.5f}",
+        f"{v.squared:.8f}"] for i, v in a.iloc[[0, -1]].iterrows()])
+text(f"Средний отклик **{a.z.mean():.5f}**. Ближайшая оставшаяся точка обучения имеет расстояние "
+     f"**{d.distance.loc[d.train.difference(d.extra)].min():.6f}**. "
+     f"$S_0^2$ = {a.squared.sum():.6f} / {r.f0} = **{r.s0:.8f}** лог-ед.², "
+     f"$f_0$ = **{len(a)} − 1 = {r.f0}**.")
 figure(plots.extra_sampling(r))
 figure(plots.replicate_variances(r))
 """, "extra_sampling", "replicate_variances")
 
 section(r"""
-**Ограничение масштаба.** $S_0^2$ измеряет разброс отдельных логарифмов цен, в том числе из-за различий продавцов и моделей внутри конфигурации. Отклик МНК — логарифм медианы всех цен. Уже для двух цен $\ln((y_1+y_2)/2)$ отличается от среднего логарифмов, а число цен в обучающих группах различается. Поэтому деление $S_0^2$ на два не даёт общей дисперсии ошибки отклика. Для прямой оценки нужны независимые повторы именно такой медианы по сопоставимому протоколу. На имеющихся парах такая оценка недоступна без дополнительных допущений. В пп. 5–6, 9–10 покажем лекционную подстановку как условный расчёт. [Полная таблица пар](output/replicates_s0.csv) · [Итог S₀²](output/s0_summary.csv)
+**Ограничение оценки.** Приближение основано на предположении, что средний отклик в окрестности нуля мало меняется. Факторы у точек различаются, поэтому в $S_0^2$ может входить и разброс систематической части отклика. Это разные конфигурации, точных повторов медианы здесь нет. Поскольку Extra входит в обучение, независимость оценки от коэффициентов и остаточной дисперсии не установлена. В пп. 5–6, 9–10 расчёты по этой шкале условны. [Отклонения](output/extra_s0.csv) · [Итог S₀²](output/s0_summary.csv)
 
 ## 5. Дисперсии и ковариации коэффициентов
 
@@ -204,15 +206,17 @@ code("""
 origin = r.lecture_center.iloc[0]
 t0 = stats.t.isf(ALPHA / 2, r.f0)
 text(f"Для ID {origin.name} расстояние до нуля **{origin.distance:.4f}**. "
-     f"Используем только признаки этой точки. "
+     f"Это {SPLIT_NAMES[origin.split].lower()}. Ближайшая точка обучения — ID {d.extra[0]}. "
      f"Дисперсия прогноза = {r.s0:.8f} × {origin.var_mean / r.s0:.6f} = **{origin.var_mean:.6f}**. "
      f"Условный 95%-й интервал: {origin.z_hat:.4f} ± {t0:.4f} × √{origin.var_mean:.6f} "
-     f"= **[{origin.mean_lo:.4f}; {origin.mean_hi:.4f}]**.")
+     f"= **[{origin.mean_lo:.4f}; {origin.mean_hi:.4f}]**. "
+     f"Для нового отклика добавляем к дисперсии среднего $S_0^2$ и получаем "
+     f"**[{origin.pred_lo:.4f}; {origin.pred_hi:.4f}]**.")
 figure(plots.origin_intervals(r))
 """, "origin_intervals")
 
 section(r"""
-График показывает две оценки интервала для одной конфигурации. При подстановке $S_0^2$ интервал уже. [Интервал по S₀²](output/lecture_origin_interval.csv) · [Интервал МНК](output/origin_interval.csv)
+График показывает две оценки интервала для одной конфигурации. При подстановке $S_0^2$ интервал шире. [Интервал по S₀²](output/lecture_origin_interval.csv) · [Интервал МНК](output/origin_interval.csv)
 
 ## 7. Остаточная дисперсия
 
@@ -245,7 +249,7 @@ figure(plots.metrics(r))
 """, "metrics")
 
 section("""
-На этом тесте ошибка ниже, чем на обучении. Сохранённый R² ЛР №1 около 0,8324 получен на другом разделении. [Метрики](output/metrics.csv)
+На этом тесте RMSE ниже, а MAE немного выше, чем на обучении. Сохранённый R² ЛР №1 около 0,8324 получен на другом разделении. [Метрики](output/metrics.csv)
 """)
 
 section(r"""
@@ -274,7 +278,7 @@ figure(plots.hypotheses(r))
 """, "hypotheses")
 
 section(r"""
-Общий F-тест формально отвергает нулевые наклоны. Отношение дисперсий тоже попадает в верхнюю критическую область. Из-за различия откликов (п. 4) это сравнение условно, и строгого решения об адекватности по $S_0^2$ нет. [Расчёты критериев](output/hypotheses.csv)
+Общий F-тест формально отвергает нулевые наклоны. Отношение дисперсий ниже верхнего порога. Обе оценки используют данные обучения, а $S_0^2$ включает различия между конфигурациями (п. 4). Поэтому порог номинальный и строгого решения об адекватности по этому сравнению нет. [Расчёты критериев](output/hypotheses.csv)
 
 ## 10. Значимость коэффициентов и факторов
 
@@ -310,25 +314,27 @@ section(r"""
 
 ## 11. Однородность дисперсий
 
-Используем критерий Кокрена, поскольку в каждой дополнительной конфигурации две цены (ML_3, слайд 5). $H_0$ — равенство дисперсий групп.
+Проверяем равенство дисперсий отдельных логарифмов цен внутри конфигураций Extra с повторными предложениями (ML_3, слайды 4–6). Для Кокрена берём $k$ групп ровно с двумя ценами, $S_i^2=(\ln y_{i1}-\ln y_{i2})^2/2$.
 
 $$G_{\mathrm{К}}=\frac{\max_i S_i^2}{\sum_iS_i^2},\qquad
-G_{\mathrm{кр}}=\frac{F_*}{F_*+N_0-1},\quad
-F_*=F^{-1}_{1-\alpha/N_0}(1,N_0-1).$$
+G_{\mathrm{кр}}=\frac{F_*}{F_*+k-1},\quad
+F_*=F^{-1}_{1-\alpha/k}(1,k-1).$$
 
-$F_*$ даёт верхний порог с поправкой на выбор максимума. У каждой группы одна степень свободы, у суммы 60. [Расчёт порога NIST](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/cochvari.htm)
+$F_*$ учитывает выбор максимума. У каждой пары одна степень свободы. Для Бартлетта отдельно рассматриваем группы с тремя и более предложениями. Обе проверки предполагают независимость и нормальность цен в логарифмах. [Дисперсии групп](output/replicates_s0.csv) · [Расчёт порога NIST](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/cochvari.htm)
 """)
 
 code("""
 cochran = r.tests.loc["Cochran"]
-text(f"$G_{{К}}$ = {r.pairs.Si2.max():.6f} / {r.pairs.Si2.sum():.6f} "
+v = r.groups.loc[r.groups.n == 2, "Si2"]
+b = r.tests.loc["Bartlett_n_ge_3"]
+text(f"Кокрен для {len(v)} пар: $G_{{К}}$ = {v.max():.6f} / {v.sum():.6f} "
      f"= **{cochran.statistic:.5f}**, порог **{cochran.critical:.5f}** при α = {ALPHA:.2f}. "
-     "При классических предпосылках равенство дисперсий пар не отвергается.")
-zero = r.pairs.Si2.eq(0).sum()
-same_store = r.pairs.source_1.eq(r.pairs.source_2).sum()
-text(f"Нулевые дисперсии в {zero} парах исключают деление на минимум у Фишера и ln дисперсии у Бартлетта. "
-     f"При двух повторах нормальность внутри группы не проверяется. "
-     f"В {same_store} парах обе цены с одного сайта, поэтому независимость также под вопросом.")
+     f"В {r.groups.Si2.eq(0).sum()} группах дисперсия нулевая. Для всех {len(r.groups)} групп "
+     "отношение максимума к минимуму по Фишеру и логарифм дисперсии по Бартлетту не определены.")
+text(f"Бартлетт для {sum(r.groups.n >= 3)} групп с тремя и более ценами: "
+     f"χ² = **{b.statistic:.4f}**, порог **{b.critical:.4f}**, p = **{b.p_or_upper_bound:.4f}**. "
+     "В обеих проверках пороги не превышены. Малые группы и возможная зависимость предложений "
+     "ограничивают вывод. Равенство дисперсий медианных откликов из него не следует.")
 figure(plots.cochran(r))
 """, "cochran")
 
@@ -416,6 +422,38 @@ def main():
         "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
         "language_info": {"name": "python"},
     })
+    execute(notebook, HERE / "report.ipynb")
+    # Отдельная карта МНК хранится только в output.
+    import matplotlib
+    import pandas as pd
+    matplotlib.use("Agg")
+    import plots
+    cov = pd.read_csv(HERE / "output" / "coefficient_covariance.csv", index_col=0)
+    plots.matrix(cov.to_numpy(), cov.columns, "coefficient_covariance",
+                 "Ковариации коэффициентов на остаточной шкале МНК", "Ковариация коэффициентов")
+    launch = HERE / "СММО_ЛР2_отчет_для_запуска.ipynb"
+    # Сохраняем развёрнутый текст и поиск проекта в стартовой ячейке этой версии.
+    detailed = nb.read(launch, as_version=4)
+    assert [(c.id, c.cell_type) for c in detailed.cells] == [(c.id, c.cell_type) for c in cells]
+    for i, cell in enumerate(detailed.cells):
+        if cell.cell_type == "code" and i != 1:
+            cell.source = cells[i].source
+    execute(detailed, launch)
+    # Обновляем локальную копию экспорта, только если она уже есть.
+    export = HERE / (quote("СММО_ЛР2_отчет") + ".ipynb")
+    if export.exists():
+        nb.write(detailed, export)
+        export.with_suffix(".md").write_text(export_markdown(detailed), encoding="utf-8")
+        folder = HERE / (export.stem + "_files")
+        if folder.is_dir():
+            for i, cell in enumerate(detailed.cells):
+                for j, out in enumerate(cell.get("outputs", [])):
+                    if "image/png" in out.get("data", {}):
+                        (folder / f"{export.stem}_{i}_{j}.png").write_bytes(
+                            base64.b64decode(out.data["image/png"]))
+
+
+def execute(notebook, path):
     with tempfile.TemporaryDirectory(prefix="smmo-lab2-") as work:
         NotebookClient(notebook, timeout=120, resources={"metadata": {"path": str(HERE)}},
                        record_timing=False).execute(
@@ -424,7 +462,9 @@ def main():
                                                "PYTHONDONTWRITEBYTECODE": "1"},
                        )
     nb.validate(notebook)
-    nb.write(notebook, HERE / "report.ipynb")
+    nb.write(notebook, path)
+    if path.name != "report.ipynb":
+        return
     (HERE / "report.md").write_text(export_markdown(notebook), encoding="utf-8")
 
 

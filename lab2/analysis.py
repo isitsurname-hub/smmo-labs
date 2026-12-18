@@ -24,7 +24,7 @@ PRICE = CONFIG["target"]
 SEED = 42
 ALPHA = 0.05
 SPLITS = ("train", "test", "extra")
-SPLIT_NAMES = dict(zip(SPLITS, ("Обучение", "Тест", "Повторы")))
+SPLIT_NAMES = dict(zip(SPLITS, ("Обучение", "Тест", "Extra из Train")))
 
 
 def read_data():
@@ -56,39 +56,25 @@ def read_data():
     return raw, offers, excluded, levels, planning, prices
 
 
-def select_samples(levels, planning, prices, offers):
-    counts = prices.map(len)
-    medians = prices.map(np.median)
+EXTRA_SIZE = 60
+
+
+def origin_distance(design):
+    assert design.columns[0] == "intercept" and design["intercept"].eq(1).all()
+    return pd.Series(np.linalg.norm(design.iloc[:, 1:], axis=1), index=design.index)
+
+
+def select_samples(levels, planning):
     # Единственные носители любого уровня должны быть представлены в обучении.
     required = levels.index[levels[CAT].apply(lambda s: ~s.duplicated(keep=False)).any(axis=1)]
-    candidates = levels.loc[counts.ge(2) & ~levels.index.isin(required), ["category"]].copy()
-    candidates["price_quartile"] = pd.qcut(medians.loc[candidates.index], 4, labels=False) + 1
-    sizes = candidates.groupby(["price_quartile", "category"]).size()
-    expected = 60 * sizes / sizes.sum()
-    quota = expected.astype(int)
-    remainder = (expected - quota).sort_values(ascending=False, kind="stable")
-    quota.loc[remainder.index[:60 - quota.sum()]] += 1
+    available = levels.index.difference(required)
     rng = np.random.default_rng(SEED)
-    extra = pd.Index(sorted(
-        idx
-        for key, block in candidates.groupby(["price_quartile", "category"])
-        for idx in rng.choice(block.index, size=quota.loc[key], replace=False)
-    ), name="id")
-    available = levels.index.difference(extra).difference(required)
     test = pd.Index(sorted(rng.choice(available, size=110, replace=False)), name="id")
-    train = levels.index.difference(extra).difference(test)
-    samples = dict(zip(SPLITS, (train, test, extra)))
-    membership = pd.concat([pd.Series(key, index=ids) for key, ids in samples.items()])
-    assert membership.index.is_unique and membership.sort_index().index.equals(levels.index)
-    assert len(extra) == 60 and len(test) == 110 and required.isin(train).all()
+    train = levels.index.difference(test)
+    assert train.is_unique and test.is_unique and train.intersection(test).empty
+    assert train.union(test).equals(levels.index) and len(test) == 110
+    assert required.isin(train).all()
     assert all(set(levels.loc[train, c]) == set(levels[c]) for c in CAT)
-
-    pairs = []
-    for _, group in offers.loc[offers["id"].isin(extra)].groupby("id"):
-        rows = np.sort(rng.choice(group["source_row"], size=2, replace=False))
-        pairs.append(group.set_index("source_row").loc[rows].reset_index())
-    selected = pd.concat(pairs, ignore_index=True)
-    assert selected.groupby("id").size().eq(2).all() and len(selected) == 120
 
     scaler = StandardScaler().fit(planning.loc[train, NUM])
     design = planning.astype(float).copy()
@@ -97,14 +83,21 @@ def select_samples(levels, planning, prices, offers):
     scaling = pd.DataFrame({"train_mean": scaler.mean_, "train_sd_ddof0": scaler.scale_}, index=NUM)
     np.testing.assert_allclose(design.loc[train, NUM].mean(), 0, atol=1e-12)
     np.testing.assert_allclose(design.loc[train, NUM].std(ddof=0), 1, atol=1e-12)
-    strata = pd.crosstab(candidates["price_quartile"], candidates["category"])
-    sampled_strata = pd.crosstab(candidates.loc[extra, "price_quartile"],
-                                candidates.loc[extra, "category"])
+    distance = origin_distance(design)
+    ordered = distance.loc[train].sort_values(kind="stable")
+    extra = ordered.index[:EXTRA_SIZE]
+    membership = pd.Series("train", index=levels.index)
+    membership.loc[test] = "test"
+    is_extra = pd.Series(levels.index.isin(extra), index=levels.index)
+    assert len(extra) == EXTRA_SIZE and extra.is_unique and extra.isin(train).all()
+    assert extra.intersection(test).empty and is_extra.sum() == EXTRA_SIZE
+    check = design.loc[train].drop(columns="intercept").pow(2).sum(axis=1).pow(.5)
+    np.testing.assert_allclose(check, distance.loc[train])
+    assert check.loc[extra].max() <= check.loc[train.difference(extra)].min()
     return SimpleNamespace(
-        samples=samples, train=train, test=test, extra=extra, membership=membership.sort_index(),
-        counts=counts, medians=medians, required=required, selected=selected, design=design,
-        scaling=scaling, strata=strata, sampled_strata=sampled_strata,
-        price_ranges=medians.loc[candidates.index].groupby(candidates["price_quartile"]).agg(["min", "max"]),
+        samples=dict(zip(SPLITS, (train, test, extra))), train=train, test=test, extra=extra,
+        membership=membership, is_extra=is_extra, distance=distance, required=required,
+        design=design, scaling=scaling,
     )
 
 
@@ -149,29 +142,22 @@ def fit_model(split):
     )
 
 
-def replicate_variance(selected):
-    # Строки внутри каждой пары уже отсортированы по номеру исходной записи.
-    first, second = (selected.iloc[offset::2].set_index("id") for offset in range(2))
-    assert first.index.equals(second.index)
-    table = pd.DataFrame(index=first.index)
-    for j, rows in enumerate((first, second), start=1):
-        table[f"row_{j}"] = rows["source_row"]
-        table[f"source_{j}"] = rows["source"]
-        table[f"y_{j}_rub"] = rows[PRICE]
-        table[f"z_{j}"] = np.log(rows[PRICE])
-    table["z_mean"] = table[["z_1", "z_2"]].mean(axis=1)
-    for j in (1, 2):
-        table[f"d_{j}"] = table[f"z_{j}"] - table["z_mean"]
-        table[f"d_{j}_squared"] = table[f"d_{j}"] ** 2
-    table["Si2"] = table["d_1_squared"] + table["d_2_squared"]
-    np.testing.assert_allclose(table["Si2"], (table["z_1"] - table["z_2"]) ** 2 / 2)
-    s0 = table["Si2"].mean()
-    return table, s0, len(table)
+def extra_variance(split, model):
+    table = pd.DataFrame({"distance": split.distance.loc[split.extra]})
+    table["median_rub"] = split.medians
+    table["z"] = model.z
+    table["z_mean"] = table.z.mean()
+    table["deviation"] = table.z - table.z_mean
+    table["squared"] = table.deviation ** 2
+    df = len(table) - 1
+    s0 = table.squared.sum() / df
+    np.testing.assert_allclose(s0, table.z.var(ddof=1))
+    return table, s0, df
 
 
 def near_origin(split, model, variance_scale, df):
     design = split.design
-    distance = pd.Series(np.linalg.norm(design.iloc[:, 1:], axis=1), index=design.index)
+    distance = origin_distance(design)
     ids = pd.Index([distance.idxmin()], name="id")
     x_star = design.loc[ids].to_numpy()
     variance = np.einsum("ij,jk,ik->i", x_star, variance_scale * model.C, x_star)
@@ -238,34 +224,53 @@ def factor_tests(model):
     return factors.set_index("factor")
 
 
-def hypothesis_tests(model, s0, f0, replicate):
+def hypothesis_tests(model, s0, f0, groups):
     d1 = model.p - 1
     f_reg = (model.ss_reg / d1) / model.s2
     np.testing.assert_allclose(f_reg, model.ols.fvalue)
     # Номинальная шкала: отношение имело бы F-распределение при общей дисперсии.
     f_compare = model.s2 / s0
-    variance = replicate["Si2"]
+    # Однородность проверяем отдельно по фактическим ценам при одинаковых факторах.
+    variance = groups.loc[groups.n == 2, "Si2"]
+    k = len(variance)
     cochran = variance.max() / variance.sum()
-    f_cut = stats.f.isf(ALPHA / f0, 1, f0 - 1)
-    critical = f_cut / (f_cut + f0 - 1)
-    p_upper = min(1.0, f0 * stats.beta.sf(cochran, 0.5, (f0 - 1) / 2))
-    np.testing.assert_allclose(critical, stats.beta.isf(ALPHA / f0, 0.5, (f0 - 1) / 2))
+    f_cut = stats.f.isf(ALPHA / k, 1, k - 1)
+    critical = f_cut / (f_cut + k - 1)
+    p_upper = min(1.0, k * stats.beta.sf(cochran, 0.5, (k - 1) / 2))
+    np.testing.assert_allclose(critical, stats.beta.isf(ALPHA / k, 0.5, (k - 1) / 2))
+    # Для всех групп с повторами ln(0) не определён. Отдельно проверяем группы
+    # с тремя и более предложениями, без отбора по величине дисперсии.
+    large = groups.loc[groups.n >= 3]
+    bdf = len(large) - 1
+    bartlett, bp = stats.bartlett(*large.log_prices)
     tests = pd.DataFrame(
         [(f_reg, stats.f.isf(ALPHA, d1, model.df), stats.f.sf(f_reg, d1, model.df), d1, model.df),
          (f_compare, stats.f.isf(ALPHA, model.df, f0), np.nan, model.df, f0),
-         (cochran, critical, p_upper, 1, f0 - 1)],
+         (cochran, critical, p_upper, 1, k - 1),
+         (bartlett, stats.chi2.isf(ALPHA, bdf), bp, bdf, np.nan)],
         columns=["statistic", "critical", "p_or_upper_bound", "df1", "df2"],
-        index=["F_regression", "F_scale_comparison", "Cochran"],
+        index=["F_regression", "F_scale_comparison", "Cochran", "Bartlett_n_ge_3"],
     )
     tests["alpha"] = ALPHA
+    tests["scope"] = ["train", "nominal_only_overlapping_samples",
+                      "extra_two_log_prices", "extra_three_or_more_log_prices"]
     return tests
 
 
 def calculate():
     raw, offers, excluded, levels, planning, prices = read_data()
-    split = select_samples(levels, planning, prices, offers)
+    split = select_samples(levels, planning)
+    split.counts = prices.map(len)
+    split.medians = prices.map(np.median)
     model = fit_model(split)
-    pairs, s0, f0 = replicate_variance(split.selected)
+    assert model.n == len(levels) - len(split.test)
+    extra_table, s0, f0 = extra_variance(split, model)
+    groups = split.counts.loc[split.extra].rename("n").to_frame()
+    groups = groups.loc[groups.n >= 2].copy()
+    groups["log_prices"] = prices.loc[groups.index].map(np.log)
+    groups["Si2"] = groups.log_prices.map(lambda z: np.var(z, ddof=1))
+    for z, v in groups.loc[groups.n == 2, ["log_prices", "Si2"]].itertuples(index=False):
+        np.testing.assert_allclose(v, (z[0] - z[1]) ** 2 / 2)
     center = near_origin(split, model, model.s2, model.df)
     library = model.ols.get_prediction(split.design.loc[center.index]).summary_frame(alpha=ALPHA)
     np.testing.assert_allclose(
@@ -274,14 +279,17 @@ def calculate():
     lecture_cov = s0 * model.C
     lecture_center = near_origin(split, model, s0, f0)
     lecture_coefficients = coefficient_intervals(model, lecture_cov, f0)
+    t0 = stats.t.isf(ALPHA / 2, f0)
+    width = t0 * np.sqrt(lecture_center.var_mean + s0)
+    np.testing.assert_allclose(lecture_center.pred_hi - lecture_center.pred_lo, 2 * width)
     np.testing.assert_allclose(lecture_cov, model.cov * (s0 / model.s2), atol=1e-12)
     np.testing.assert_allclose(lecture_center["var_mean"], center["var_mean"] * s0 / model.s2)
     metrics = score(split, model)
     coefficients = coefficient_intervals(model, model.cov, model.df)
     factors = factor_tests(model)
-    tests = hypothesis_tests(model, s0, f0, pairs)
+    tests = hypothesis_tests(model, s0, f0, groups)
     predictions = pd.DataFrame({
-        "split": split.membership, "n_source_prices": split.counts, "median_rub": split.medians,
+        "split": split.membership, "is_extra": split.is_extra, "n_source_prices": split.counts, "median_rub": split.medians,
         "z": model.z, "z_hat": model.pred, "residual": model.z - model.pred,
         "exp_z_hat_rub": np.exp(model.pred),
     }).loc[split.train.union(split.test)]
@@ -291,17 +299,15 @@ def calculate():
     accounting = offers[["source_row", "id", "source", PRICE]].copy()
     accounting["split"] = accounting["id"].map(split.membership)
     accounting["use"] = "Цена для медианы конфигурации"
-    extra_mask = accounting["split"].eq("extra")
-    accounting.loc[extra_mask, "use"] = "Сверх двух повторов по дизайну"
-    accounting.loc[accounting["source_row"].isin(split.selected["source_row"]), "use"] = "Пара для S0²"
+    accounting["is_extra"] = accounting["id"].map(split.is_extra)
     omitted = excluded[["source_row", "id", "source", PRICE]].assign(
-        split="excluded", use="Нет значения фактора: " + excluded["issue"],
+        split="excluded", is_extra=False, use="Нет значения фактора: " + excluded["issue"],
     )
     accounting = pd.concat([accounting, omitted]).sort_values("source_row")
     assert len(accounting) == len(raw) and accounting["source_row"].is_unique
     return SimpleNamespace(
         raw=raw, offers=offers, excluded=excluded, levels=levels, prices=prices, split=split,
-        model=model, pairs=pairs, s0=s0, f0=f0, center=center, metrics=metrics,
+        model=model, extra_table=extra_table, groups=groups, s0=s0, f0=f0, center=center, metrics=metrics,
         coefficients=coefficients, lecture_cov=lecture_cov, lecture_center=lecture_center,
         lecture_coefficients=lecture_coefficients, factors=factors, tests=tests, predictions=predictions,
         residuals=residuals, accounting=accounting,
@@ -313,13 +319,13 @@ def save_tables(result):
     d, m = result.split, result.model
     names = d.design.columns
     tables = {
-        "matrix_levels": result.levels.assign(split=d.membership),
-        "matrix_planning": d.design.assign(split=d.membership),
+        "matrix_levels": result.levels.assign(split=d.membership, is_extra=d.is_extra),
+        "matrix_planning": d.design.assign(split=d.membership, is_extra=d.is_extra),
         "matrix_results": pd.DataFrame({
-            "split": d.membership, "n_available": d.counts,
+            "split": d.membership, "is_extra": d.is_extra, "n_available": d.counts,
             "prices_rub": result.prices.map(json.dumps),
-            "median_rub": d.medians.where(d.membership.ne("extra")),
-            "z": m.z.where(d.membership.ne("extra")),
+            "median_rub": d.medians,
+            "z": m.z,
         }),
         "standardization": d.scaling,
         "normal_equations": pd.DataFrame({"X_transpose_z": m.rhs, "beta": m.beta}, index=names),
@@ -330,8 +336,10 @@ def save_tables(result):
         "coefficients": result.coefficients,
         "lecture_coefficients": result.lecture_coefficients,
         "predictions": result.predictions,
-        "replicates_s0": result.pairs,
-        "s0_summary": pd.DataFrame([{"N0": len(result.pairs), "m": 2, "f0": result.f0, "S0_squared": result.s0}]),
+        "extra_s0": result.extra_table,
+        "replicates_s0": result.groups[["n", "Si2"]].assign(
+            cochran=result.groups.n.eq(2), bartlett=result.groups.n.ge(3), used_for_s0=False),
+        "s0_summary": pd.DataFrame([{"n0": len(result.extra_table), "z_mean": result.extra_table.z.mean(), "f0": result.f0, "S0_squared": result.s0}]),
         "origin_interval": result.center,
         "lecture_origin_interval": result.lecture_center,
         "factor_tests": result.factors,
@@ -342,6 +350,9 @@ def save_tables(result):
         "excluded_observations": result.excluded.set_index("source_row"),
     }
     tables.update({f"{name}_ids": pd.DataFrame(index=ids) for name, ids in d.samples.items()})
+    tables["train_ids"]["distance"] = d.distance
+    tables["train_ids"]["is_extra"] = d.is_extra
+    tables["extra_ids"]["distance"] = d.distance
     for filename, table in tables.items():
         table.to_csv(OUT / f"{filename}.csv", encoding="utf-8-sig",
                      index=filename != "s0_summary", index_label=table.index.name or "term")

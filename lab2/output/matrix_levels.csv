@@ -1,558 +1,558 @@
-﻿id,ram_gb,storage_gb,screen_size_inch,cpu_rate,gpu_rate,panel_class_ord,cpu_brand,gpu_type,os,category,split
-0,8,256,13.0,12803.0,2500,1,Apple,integrated,macOS,ultrabook,train
-1,8,256,14.0,11603.0,1100,1,Intel,integrated,Windows 11,office,train
-2,8,256,14.1,3005.0,242,1,Intel,integrated,Windows 11,office,train
-3,8,256,15.6,1763.0,300,1,Intel,integrated,DOS,office,train
-4,8,256,15.6,3307.0,300,1,Intel,integrated,Windows 11,business,train
-5,8,256,15.6,4003.0,109,1,Intel,integrated,Windows 11,office,train
-6,8,256,15.6,4003.0,300,1,Intel,integrated,Windows 11,office,train
-7,8,256,15.6,5306.0,300,1,Intel,integrated,DOS,office,train
-8,8,256,15.6,5306.0,300,1,Intel,integrated,Windows 11,office,train
-9,8,256,15.6,5351.0,1100,1,Intel,integrated,DOS,office,train
-10,8,256,15.6,8416.0,515,1,AMD,integrated,DOS,office,test
-11,8,256,15.6,8426.0,300,0,Intel,integrated,DOS,office,extra
-12,8,256,15.6,9285.0,515,1,AMD,integrated,DOS,office,train
-13,8,256,15.6,9585.0,300,0,Intel,integrated,DOS,office,test
-14,8,256,15.6,10093.0,300,1,Intel,integrated,Windows 11,office,extra
-15,8,256,15.6,11001.0,300,0,Intel,integrated,DOS,office,train
-16,8,256,15.6,11001.0,300,1,Intel,integrated,DOS,office,test
-17,8,256,15.6,12335.0,1100,1,Intel,integrated,DOS,ultrabook,train
-18,8,256,15.6,12981.0,300,1,Intel,integrated,DOS,office,train
-19,8,256,15.6,15075.0,1100,1,Intel,integrated,DOS,office,train
-20,8,256,15.6,20909.0,300,1,Intel,integrated,DOS,office,train
-21,8,256,15.6,20909.0,300,1,Intel,integrated,Windows 11,office,train
-22,8,256,16.0,8426.0,300,1,Intel,integrated,DOS,office,train
-23,8,512,13.0,12803.0,2500,1,Apple,integrated,macOS,ultrabook,train
-24,8,512,14.0,13780.0,1743,1,Intel,integrated,DOS,business,extra
-25,8,512,14.0,16827.0,1535,1,AMD,integrated,DOS,ultrabook,train
-26,8,512,14.0,17672.0,500,1,Intel,integrated,Windows 11,office,train
-27,8,512,15.3,16795.0,300,1,Intel,integrated,DOS,office,train
-28,8,512,15.3,16795.0,500,1,Intel,integrated,DOS,office,test
-29,8,512,15.3,18142.0,1100,1,Intel,integrated,DOS,office,train
-30,8,512,15.6,5306.0,300,1,Intel,integrated,DOS,office,train
-31,8,512,15.6,8416.0,515,0,AMD,integrated,DOS,office,train
-32,8,512,15.6,8416.0,515,1,AMD,integrated,DOS,office,train
-33,8,512,15.6,8914.0,515,1,AMD,integrated,Windows 11,office,train
-34,8,512,15.6,9285.0,500,1,AMD,integrated,DOS,office,train
-35,8,512,15.6,9285.0,515,1,AMD,integrated,DOS,office,extra
-36,8,512,15.6,9285.0,515,1,AMD,integrated,Windows 11,office,test
-37,8,512,15.6,10200.0,1100,1,Intel,integrated,DOS,office,train
-38,8,512,15.6,10548.0,1100,1,Intel,integrated,DOS,office,train
-39,8,512,15.6,10744.0,500,0,AMD,integrated,DOS,office,train
-40,8,512,15.6,10744.0,500,1,AMD,integrated,DOS,office,train
-41,8,512,15.6,11001.0,300,0,Intel,integrated,DOS,office,test
-42,8,512,15.6,14917.0,1100,1,Intel,integrated,DOS,ultrabook,train
-43,8,512,15.6,15075.0,1100,1,Intel,integrated,DOS,office,extra
-44,8,512,15.6,15114.0,500,1,AMD,integrated,DOS,office,train
-45,8,512,15.6,15114.0,500,1,AMD,integrated,Windows 11,office,test
-46,8,512,15.6,17571.0,1535,1,AMD,integrated,Windows 11,office,test
-47,8,512,15.6,17610.0,8125,1,Intel,discrete_nvidia,unknown,gaming,train
-48,8,512,15.6,18142.0,1100,1,Intel,integrated,DOS,ultrabook,train
-49,8,512,15.6,18142.0,1100,1,Intel,integrated,Windows 11,ultrabook,train
-50,8,512,15.6,26517.0,4497,1,AMD,discrete_nvidia,DOS,gaming,train
-51,8,512,15.6,28261.0,2808,1,AMD,integrated,DOS,office,test
-52,8,512,15.6,28286.0,4497,1,AMD,discrete_nvidia,DOS,gaming,train
-53,8,512,16.0,7356.0,500,1,AMD,integrated,Windows 11,office,test
-54,8,512,16.0,10093.0,300,1,Intel,integrated,Windows 11,office,train
-55,8,512,16.0,12981.0,1743,1,Intel,integrated,DOS,office,train
-56,8,512,16.0,16706.0,1100,1,Intel,integrated,DOS,business,train
-57,8,512,16.0,17571.0,1535,1,AMD,integrated,Windows 11,office,train
-58,8,512,17.3,10548.0,1100,1,Intel,integrated,DOS,office,train
-59,8,512,17.3,15873.0,3220,1,Intel,discrete_nvidia,DOS,gaming,train
-60,8,512,17.3,15873.0,4497,1,Intel,discrete_nvidia,DOS,gaming,test
-61,16,256,15.3,23592.0,7800,1,Apple,integrated,macOS,ultrabook,test
-62,16,256,15.6,2911.0,300,1,Intel,integrated,Windows 11,office,train
-63,16,256,15.6,9285.0,515,1,AMD,integrated,DOS,office,train
-64,16,256,15.6,15114.0,500,1,AMD,integrated,Windows 11,office,train
-65,16,512,13.3,17853.0,1527,1,AMD,integrated,DOS,business,train
-66,16,512,13.4,5351.0,1100,1,Intel,integrated,Windows 11,office,train
-67,16,512,13.5,5351.0,1100,1,Intel,integrated,Windows 11,office,train
-68,16,512,13.6,23592.0,7800,1,Apple,integrated,macOS,ultrabook,train
-69,16,512,13.6,26739.0,9000,1,Apple,integrated,macOS,ultrabook,train
-70,16,512,13.6,26739.0,12200,1,Apple,integrated,macOS,ultrabook,train
-71,16,512,14.0,12425.0,300,1,Intel,integrated,DOS,office,train
-72,16,512,14.0,12425.0,500,1,Intel,integrated,Windows 11,office,train
-73,16,512,14.0,12601.0,500,1,AMD,integrated,Windows 11,office,train
-74,16,512,14.0,12692.0,786,1,AMD,integrated,DOS,office,train
-75,16,512,14.0,12692.0,786,1,AMD,integrated,DOS,ultrabook,test
-76,16,512,14.0,13129.0,1415,1,AMD,integrated,DOS,ultrabook,train
-77,16,512,14.0,13129.0,1415,3,AMD,integrated,DOS,ultrabook,train
-78,16,512,14.0,13780.0,1743,1,Intel,integrated,Windows 11,business,train
-79,16,512,14.0,13842.0,1743,1,Intel,integrated,DOS,business,extra
-80,16,512,14.0,13842.0,1743,1,Intel,integrated,Windows 11,business,test
-81,16,512,14.0,14743.0,1100,3,Intel,integrated,DOS,ultrabook,test
-82,16,512,14.0,14917.0,1100,1,Intel,integrated,DOS,ultrabook,train
-83,16,512,14.0,15873.0,300,1,Intel,integrated,Windows 11,office,test
-84,16,512,14.0,15873.0,300,1,Intel,integrated,Windows 11,ultrabook,train
-85,16,512,14.0,16133.0,1100,1,Intel,integrated,Linux,business,train
-86,16,512,14.0,16133.0,1100,1,Intel,integrated,Windows 11,business,train
-87,16,512,14.0,16706.0,1100,1,Intel,integrated,DOS,business,extra
-88,16,512,14.0,16827.0,1535,1,AMD,integrated,DOS,ultrabook,train
-89,16,512,14.0,17351.0,1100,1,Intel,integrated,Linux,business,train
-90,16,512,14.0,17571.0,1535,1,AMD,integrated,DOS,business,train
-91,16,512,14.0,17672.0,1100,1,Intel,integrated,DOS,business,train
-92,16,512,14.0,17834.0,1100,1,Intel,integrated,Linux,business,extra
-93,16,512,14.0,17903.0,2500,3,Intel,integrated,DOS,office,train
-94,16,512,14.0,18142.0,1100,1,Intel,integrated,DOS,business,extra
-95,16,512,14.0,18526.0,1527,1,AMD,integrated,DOS,office,train
-96,16,512,14.0,19299.0,1100,3,Intel,integrated,DOS,ultrabook,train
-97,16,512,14.0,20021.0,1100,1,Intel,integrated,Windows 11,business,train
-98,16,512,14.0,20021.0,2500,1,Intel,integrated,Windows 11,business,extra
-99,16,512,14.0,20123.0,1527,1,AMD,integrated,DOS,office,train
-100,16,512,14.0,20123.0,2303,1,AMD,integrated,DOS,office,test
-101,16,512,14.0,20188.0,1100,3,Intel,integrated,DOS,ultrabook,train
-102,16,512,14.0,20909.0,500,1,Intel,integrated,Windows 11,office,train
-103,16,512,14.0,20909.0,1743,1,Intel,integrated,Windows 11,office,train
-104,16,512,14.0,21942.0,2500,3,Intel,integrated,DOS,office,train
-105,16,512,14.0,22695.0,933,3,Qualcomm,integrated,Windows 11,ultrabook,train
-106,16,512,14.0,23998.0,500,1,Intel,integrated,Windows 11,business,train
-107,16,512,14.0,23998.0,1100,1,Intel,integrated,DOS,business,train
-108,16,512,14.0,24465.0,2500,1,Intel,integrated,DOS,business,test
-109,16,512,14.0,25810.0,1743,1,Intel,integrated,Windows 11,business,train
-110,16,512,14.0,28089.0,2378,3,Intel,integrated,DOS,ultrabook,test
-111,16,512,14.0,28160.0,3666,3,Qualcomm,integrated,Windows 11,gaming,train
-112,16,512,14.0,29066.0,2808,1,AMD,integrated,Windows 11,business,extra
-113,16,512,14.0,30748.0,3843,1,Intel,integrated,DOS,business,extra
-114,16,512,14.0,30748.0,3843,1,Intel,integrated,DOS,ultrabook,train
-115,16,512,14.0,30748.0,3843,3,Intel,integrated,Windows 11,business,train
-116,16,512,14.0,30748.0,3843,3,Intel,integrated,Windows 11,ultrabook,train
-117,16,512,14.1,12425.0,1743,1,Intel,integrated,Windows 11,office,train
-118,16,512,15.1,29973.0,9122,3,Intel,discrete_nvidia,DOS,gaming,train
-119,16,512,15.3,16795.0,300,1,Intel,integrated,DOS,office,train
-120,16,512,15.3,18287.0,1527,1,AMD,integrated,DOS,office,extra
-121,16,512,15.3,20659.0,2303,1,AMD,integrated,Windows 11,office,test
-122,16,512,15.3,23210.0,300,1,Intel,integrated,DOS,office,train
-123,16,512,15.3,23592.0,7800,1,Apple,integrated,macOS,ultrabook,train
-124,16,512,15.3,23998.0,1100,1,Intel,integrated,DOS,office,train
-125,16,512,15.6,2911.0,300,1,Intel,integrated,Windows 11,office,test
-126,16,512,15.6,4003.0,300,1,Intel,integrated,Windows 11,office,train
-127,16,512,15.6,4003.0,350,1,Intel,integrated,Windows 11,office,train
-128,16,512,15.6,6772.0,500,1,AMD,integrated,Windows 11,office,train
-129,16,512,15.6,6772.0,693,1,AMD,integrated,Windows 10,office,train
-130,16,512,15.6,8914.0,500,1,AMD,integrated,DOS,office,train
-131,16,512,15.6,8914.0,515,1,AMD,integrated,DOS,office,extra
-132,16,512,15.6,8914.0,515,1,AMD,integrated,Windows 11,office,test
-133,16,512,15.6,9027.0,515,1,AMD,integrated,DOS,office,train
-134,16,512,15.6,9285.0,515,1,AMD,integrated,DOS,office,extra
-135,16,512,15.6,10200.0,1100,1,Intel,integrated,DOS,office,train
-136,16,512,15.6,11254.0,1017,1,AMD,discrete_amd,Windows 11,office,train
-137,16,512,15.6,11805.0,1100,1,Intel,integrated,DOS,office,train
-138,16,512,15.6,12284.0,4497,1,AMD,discrete_nvidia,DOS,gaming,test
-139,16,512,15.6,12335.0,1100,1,Intel,integrated,DOS,office,train
-140,16,512,15.6,12425.0,300,1,Intel,integrated,DOS,office,train
-141,16,512,15.6,12425.0,300,1,Intel,integrated,Windows 11,office,train
-142,16,512,15.6,12425.0,500,1,Intel,integrated,Windows 11,business,train
-143,16,512,15.6,12425.0,1743,1,Intel,integrated,Windows 11,business,test
-144,16,512,15.6,12425.0,1743,1,Intel,integrated,Windows 11,office,extra
-145,16,512,15.6,12955.0,1743,1,Intel,integrated,Windows 11,office,test
-146,16,512,15.6,12981.0,300,1,Intel,integrated,Windows 11,office,test
-147,16,512,15.6,13780.0,1743,1,Intel,integrated,Windows 11,office,train
-148,16,512,15.6,13842.0,1743,1,Intel,integrated,DOS,office,train
-149,16,512,15.6,14673.0,300,1,Intel,integrated,Windows 11,office,train
-150,16,512,15.6,14673.0,1100,1,Intel,integrated,DOS,office,train
-151,16,512,15.6,14673.0,1100,1,Intel,integrated,DOS,ultrabook,train
-152,16,512,15.6,14673.0,1100,1,Intel,integrated,Windows 11,ultrabook,extra
-153,16,512,15.6,14917.0,1100,1,Intel,integrated,DOS,office,extra
-154,16,512,15.6,14917.0,1100,1,Intel,integrated,DOS,ultrabook,train
-155,16,512,15.6,14917.0,1100,1,Intel,integrated,Windows 11,office,train
-156,16,512,15.6,15075.0,1100,1,Intel,integrated,DOS,office,train
-157,16,512,15.6,15114.0,500,1,AMD,integrated,DOS,office,extra
-158,16,512,15.6,15114.0,500,1,AMD,integrated,Windows 11,office,train
-159,16,512,15.6,15178.0,500,1,AMD,integrated,Windows 11,business,train
-160,16,512,15.6,15630.0,500,1,Intel,integrated,Windows 11,business,train
-161,16,512,15.6,15873.0,4497,1,Intel,discrete_nvidia,DOS,gaming,extra
-162,16,512,15.6,15873.0,4497,1,Intel,discrete_nvidia,Windows 11,gaming,train
-163,16,512,15.6,15873.0,8125,1,Intel,discrete_nvidia,DOS,gaming,test
-164,16,512,15.6,16600.0,500,1,AMD,integrated,Windows 11,office,train
-165,16,512,15.6,16600.0,1017,1,AMD,discrete_amd,Windows 11,office,test
-166,16,512,15.6,16795.0,300,0,Intel,integrated,DOS,office,extra
-167,16,512,15.6,16795.0,300,1,Intel,integrated,DOS,office,train
-168,16,512,15.6,16795.0,8125,1,Intel,discrete_nvidia,Windows 11,gaming,test
-169,16,512,15.6,16795.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train
-170,16,512,15.6,16795.0,9122,1,Intel,discrete_nvidia,Windows 11,gaming,train
-171,16,512,15.6,16827.0,1535,1,AMD,integrated,DOS,ultrabook,train
-172,16,512,15.6,16929.0,500,1,AMD,integrated,DOS,office,test
-173,16,512,15.6,17801.0,500,1,AMD,integrated,DOS,office,train
-174,16,512,15.6,17801.0,500,1,AMD,integrated,Windows 11,office,train
-175,16,512,15.6,18142.0,1100,1,Intel,integrated,DOS,ultrabook,train
-176,16,512,15.6,18142.0,4497,1,Intel,discrete_nvidia,DOS,gaming,train
-177,16,512,15.6,18142.0,4497,1,Intel,discrete_nvidia,DOS,office,train
-178,16,512,15.6,18142.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train
-179,16,512,15.6,18142.0,8125,1,Intel,discrete_nvidia,DOS,office,train
-180,16,512,15.6,18142.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train
-181,16,512,15.6,20021.0,2500,1,Intel,integrated,DOS,office,train
-182,16,512,15.6,20659.0,2303,1,AMD,integrated,DOS,ultrabook,train
-183,16,512,15.6,22595.0,4497,1,AMD,discrete_nvidia,DOS,gaming,extra
-184,16,512,15.6,23210.0,300,0,Intel,integrated,DOS,office,train
-185,16,512,15.6,23210.0,300,1,Intel,integrated,DOS,office,train
-186,16,512,15.6,23210.0,300,3,Intel,integrated,DOS,office,test
-187,16,512,15.6,23210.0,4497,0,Intel,discrete_nvidia,Windows 11,office,test
-188,16,512,15.6,23210.0,11959,1,Intel,discrete_nvidia,DOS,gaming,train
-189,16,512,15.6,23670.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-190,16,512,15.6,23998.0,1100,1,Intel,integrated,DOS,ultrabook,extra
-191,16,512,15.6,23998.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train
-192,16,512,15.6,23998.0,8125,1,Intel,discrete_nvidia,DOS,office,extra
-193,16,512,15.6,23998.0,9122,1,Intel,discrete_nvidia,Windows 11,gaming,train
-194,16,512,15.6,23998.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-195,16,512,15.6,23998.0,11937,1,Intel,discrete_nvidia,Windows 11,gaming,train
-196,16,512,15.6,23998.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-197,16,512,15.6,25046.0,11937,1,AMD,discrete_nvidia,Windows 11,gaming,test
-198,16,512,15.6,26000.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train
-199,16,512,15.6,26517.0,4497,1,AMD,discrete_nvidia,DOS,gaming,test
-200,16,512,15.6,27046.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-201,16,512,15.6,28286.0,4497,1,AMD,discrete_nvidia,DOS,gaming,extra
-202,16,512,15.6,29757.0,2808,1,AMD,integrated,DOS,office,test
-203,16,512,15.6,29973.0,13564,1,Intel,discrete_nvidia,DOS,gaming,test
-204,16,512,15.6,36447.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train
-205,16,512,15.6,36447.0,11937,1,Intel,discrete_nvidia,DOS,gaming,test
-208,16,512,16.0,11001.0,300,1,Intel,integrated,DOS,business,train
-209,16,512,16.0,11805.0,1100,1,Intel,integrated,DOS,ultrabook,test
-210,16,512,16.0,12425.0,300,1,Intel,integrated,Windows 11,office,test
-211,16,512,16.0,12425.0,1743,1,Intel,integrated,DOS,office,train
-212,16,512,16.0,12425.0,1743,1,Intel,integrated,Windows 11,office,test
-213,16,512,16.0,12601.0,500,1,AMD,integrated,Windows 11,office,train
-214,16,512,16.0,12692.0,786,3,AMD,integrated,DOS,ultrabook,extra
-215,16,512,16.0,12981.0,1743,1,Intel,integrated,DOS,business,test
-216,16,512,16.0,12981.0,1743,1,Intel,integrated,DOS,office,train
-217,16,512,16.0,12981.0,1743,1,Intel,integrated,Windows 11,office,train
-218,16,512,16.0,13780.0,1743,1,Intel,integrated,Windows 11,business,test
-219,16,512,16.0,14743.0,1100,3,Intel,integrated,DOS,ultrabook,train
-220,16,512,16.0,14743.0,1100,3,Intel,integrated,Windows 11,ultrabook,test
-221,16,512,16.0,14917.0,1100,1,Intel,integrated,DOS,office,train
-222,16,512,16.0,14917.0,1100,1,Intel,integrated,DOS,ultrabook,train
-223,16,512,16.0,15018.0,1100,1,Intel,integrated,DOS,ultrabook,train
-224,16,512,16.0,15075.0,1100,1,Intel,integrated,DOS,ultrabook,train
-225,16,512,16.0,15114.0,500,1,AMD,integrated,DOS,office,train
-226,16,512,16.0,15114.0,500,1,AMD,integrated,Windows 11,office,train
-227,16,512,16.0,15873.0,300,1,Intel,integrated,DOS,ultrabook,train
-228,16,512,16.0,15873.0,300,1,Intel,integrated,Windows 11,ultrabook,train
-229,16,512,16.0,16133.0,1100,1,Intel,integrated,DOS,business,test
-230,16,512,16.0,16706.0,1100,1,Intel,integrated,DOS,business,extra
-231,16,512,16.0,16795.0,300,1,Intel,integrated,DOS,business,extra
-232,16,512,16.0,16795.0,300,1,Intel,integrated,DOS,office,train
-233,16,512,16.0,16795.0,300,1,Intel,integrated,DOS,ultrabook,train
-234,16,512,16.0,16795.0,300,1,Intel,integrated,Windows 11,ultrabook,train
-235,16,512,16.0,16795.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-236,16,512,16.0,16929.0,500,1,AMD,integrated,Windows 11,office,train
-237,16,512,16.0,17351.0,1100,1,Intel,integrated,Linux,business,train
-238,16,512,16.0,17571.0,1535,1,AMD,integrated,DOS,business,train
-239,16,512,16.0,17571.0,1535,1,AMD,integrated,DOS,office,test
-240,16,512,16.0,17571.0,1535,1,AMD,integrated,Windows 11,office,train
-241,16,512,16.0,17672.0,1100,1,Intel,integrated,DOS,business,train
-242,16,512,16.0,17834.0,1100,1,Intel,integrated,Windows 11,business,test
-243,16,512,16.0,18050.0,1535,1,AMD,integrated,DOS,ultrabook,extra
-244,16,512,16.0,18050.0,1535,1,AMD,integrated,Windows 11,office,train
-245,16,512,16.0,18050.0,1535,1,AMD,integrated,Windows 11,ultrabook,extra
-246,16,512,16.0,18142.0,300,1,Intel,integrated,DOS,office,train
-247,16,512,16.0,18142.0,300,1,Intel,integrated,Windows 11,office,train
-248,16,512,16.0,18142.0,1100,1,Intel,integrated,DOS,business,train
-249,16,512,16.0,18142.0,1100,1,Intel,integrated,DOS,ultrabook,extra
-250,16,512,16.0,18142.0,4497,1,Intel,discrete_nvidia,DOS,gaming,extra
-251,16,512,16.0,18142.0,4497,1,Intel,discrete_nvidia,DOS,office,train
-252,16,512,16.0,18142.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train
-253,16,512,16.0,18142.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train
-254,16,512,16.0,18142.0,9122,1,Intel,discrete_nvidia,DOS,office,test
-255,16,512,16.0,18142.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-256,16,512,16.0,18142.0,11937,1,Intel,discrete_nvidia,DOS,office,train
-257,16,512,16.0,18142.0,13564,1,Intel,discrete_nvidia,DOS,gaming,test
-258,16,512,16.0,18142.0,13564,1,Intel,discrete_nvidia,DOS,office,train
-259,16,512,16.0,18255.0,1415,1,AMD,integrated,DOS,ultrabook,train
-260,16,512,16.0,19299.0,1100,1,Intel,integrated,DOS,ultrabook,train
-261,16,512,16.0,19299.0,1100,3,Intel,integrated,Windows 11,ultrabook,test
-262,16,512,16.0,19475.0,4044,1,Intel,integrated,DOS,business,train
-263,16,512,16.0,19475.0,4044,3,Intel,integrated,Windows 11,office,extra
-264,16,512,16.0,19971.0,1415,3,AMD,integrated,DOS,ultrabook,train
-265,16,512,16.0,20021.0,2500,1,Intel,integrated,DOS,office,test
-266,16,512,16.0,20188.0,1100,3,Intel,integrated,DOS,ultrabook,test
-267,16,512,16.0,20659.0,8125,1,AMD,discrete_nvidia,DOS,gaming,test
-268,16,512,16.0,21884.0,1100,1,Intel,integrated,Windows 11,business,test
-269,16,512,16.0,22164.0,2303,1,AMD,integrated,DOS,business,extra
-270,16,512,16.0,22164.0,2303,1,AMD,integrated,Windows 11,business,test
-271,16,512,16.0,22164.0,2303,1,AMD,integrated,Windows 11,office,train
-272,16,512,16.0,22664.0,500,1,AMD,integrated,DOS,ultrabook,train
-273,16,512,16.0,23210.0,8125,1,Intel,discrete_nvidia,DOS,gaming,test
-274,16,512,16.0,23670.0,9122,1,Intel,discrete_nvidia,DOS,gaming,extra
-275,16,512,16.0,23670.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-276,16,512,16.0,23998.0,1100,1,Intel,integrated,DOS,business,train
-277,16,512,16.0,23998.0,11937,1,Intel,discrete_nvidia,DOS,gaming,extra
-278,16,512,16.0,23998.0,11937,1,Intel,discrete_nvidia,DOS,office,train
-279,16,512,16.0,23998.0,13564,1,Intel,discrete_nvidia,DOS,gaming,test
-280,16,512,16.0,24946.0,2565,1,AMD,integrated,Windows 11,office,train
-281,16,512,16.0,24946.0,11937,1,AMD,discrete_nvidia,DOS,office,train
-282,16,512,16.0,26375.0,1100,1,Intel,integrated,Windows 11,business,train
-283,16,512,16.0,27968.0,500,1,AMD,integrated,DOS,office,train
-284,16,512,16.0,27968.0,500,3,AMD,integrated,unknown,ultrabook,test
-285,16,512,16.0,27968.0,2808,1,AMD,integrated,DOS,ultrabook,train
-286,16,512,16.0,27968.0,9122,1,AMD,discrete_nvidia,DOS,gaming,train
-287,16,512,16.0,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,extra
-288,16,512,16.0,28089.0,2378,1,Intel,integrated,DOS,business,train
-289,16,512,16.0,28089.0,2378,1,Intel,integrated,DOS,office,train
-290,16,512,16.0,28089.0,2378,1,Intel,integrated,DOS,ultrabook,train
-291,16,512,16.0,28286.0,500,1,AMD,integrated,Windows 11,ultrabook,train
-292,16,512,16.0,28286.0,2808,1,AMD,integrated,Windows 11,office,test
-293,16,512,16.0,28546.0,2808,1,AMD,integrated,Windows 11,office,train
-294,16,512,16.0,28728.0,1535,1,AMD,integrated,Windows 11,office,train
-295,16,512,16.0,28728.0,2808,1,AMD,integrated,Windows 11,office,train
-296,16,512,16.0,29066.0,2808,1,AMD,integrated,Windows 11,business,train
-297,16,512,16.0,30748.0,500,1,Intel,integrated,DOS,business,train
-298,16,512,16.0,30748.0,3843,1,Intel,integrated,DOS,business,train
-299,16,512,16.0,30748.0,4497,1,Intel,discrete_nvidia,DOS,business,test
-300,16,512,16.0,31463.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train
-301,16,512,16.0,33404.0,11937,1,Intel,discrete_nvidia,DOS,gaming,test
-302,16,512,16.0,33404.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-303,16,512,16.0,49531.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train
-304,16,512,16.0,49531.0,13564,1,AMD,discrete_nvidia,DOS,gaming,extra
-305,16,512,17.3,12425.0,300,1,Intel,integrated,Windows 11,office,train
-306,16,512,17.3,12425.0,1743,1,Intel,integrated,Windows 11,office,test
-307,16,512,17.3,14673.0,1100,1,Intel,integrated,DOS,office,extra
-308,16,512,17.3,14917.0,1100,1,Intel,integrated,DOS,office,extra
-309,16,512,17.3,15018.0,1100,1,Intel,integrated,DOS,office,train
-310,16,512,17.3,15075.0,1100,1,Intel,integrated,DOS,office,train
-311,16,512,17.3,15873.0,4497,1,Intel,discrete_nvidia,DOS,gaming,train
-312,16,512,17.3,16795.0,8125,0,Intel,discrete_nvidia,DOS,gaming,train
-313,16,512,17.3,16795.0,8125,1,Intel,discrete_nvidia,DOS,gaming,test
-314,16,512,17.3,18142.0,4497,1,Intel,discrete_nvidia,DOS,gaming,train
-315,16,512,17.3,18501.0,8125,1,AMD,discrete_nvidia,DOS,gaming,train
-316,16,512,17.3,20659.0,8125,1,AMD,discrete_nvidia,DOS,gaming,train
-317,16,512,17.3,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train
-318,16,512,17.3,28089.0,8125,1,Intel,discrete_nvidia,DOS,office,train
-319,16,512,18.0,18255.0,1415,1,AMD,integrated,DOS,office,test
-320,16,512,18.0,27968.0,500,1,AMD,integrated,DOS,office,train
-321,16,512,18.0,27968.0,9122,1,AMD,discrete_nvidia,DOS,gaming,extra
-322,16,512,18.0,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train
-323,16,512,18.0,27968.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train
-324,16,512,18.0,43592.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-325,16,512,18.0,49531.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train
-326,16,512,18.0,49531.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train
-327,16,1024,13.3,19487.0,4044,1,Intel,integrated,Linux,business,train
-328,16,1024,13.3,24465.0,2500,1,Intel,integrated,Windows 11,ultrabook,train
-329,16,1024,13.6,26739.0,12200,1,Apple,integrated,macOS,ultrabook,train
-330,16,1024,14.0,13129.0,1415,3,AMD,integrated,DOS,ultrabook,extra
-331,16,1024,14.0,16795.0,300,1,Intel,integrated,Windows 11,office,train
-332,16,1024,14.0,17517.0,1100,1,Intel,integrated,Linux,business,train
-333,16,1024,14.0,17672.0,1100,1,Intel,integrated,Linux,business,test
-334,16,1024,14.0,17834.0,1100,3,Intel,integrated,Windows 11,business,test
-335,16,1024,14.0,19475.0,4044,3,Intel,integrated,DOS,ultrabook,train
-336,16,1024,14.0,20123.0,1527,1,AMD,integrated,DOS,office,train
-337,16,1024,14.0,21884.0,1100,1,Intel,integrated,Windows 11,business,train
-338,16,1024,14.0,21884.0,1743,1,Intel,integrated,Windows 11,office,train
-339,16,1024,14.0,21884.0,1743,1,Intel,integrated,Windows 11,ultrabook,test
-340,16,1024,14.0,22695.0,933,1,Qualcomm,integrated,Windows 11,office,train
-341,16,1024,14.0,24465.0,1100,1,Intel,integrated,Windows 11,business,train
-342,16,1024,14.0,24465.0,2500,3,Intel,integrated,Windows 11,ultrabook,train
-343,16,1024,14.0,28089.0,2378,3,Intel,integrated,DOS,ultrabook,test
-344,16,1024,14.0,30748.0,3843,3,Intel,integrated,DOS,ultrabook,train
-345,16,1024,14.2,20021.0,500,3,Intel,integrated,DOS,office,train
-346,16,1024,14.2,24465.0,2500,3,Intel,integrated,DOS,office,train
-347,16,1024,14.2,26739.0,12200,1,Apple,integrated,macOS,ultrabook,extra
-348,16,1024,15.3,19475.0,4044,3,Intel,integrated,Windows 11,ultrabook,train
-349,16,1024,15.3,23210.0,300,1,Intel,integrated,DOS,office,test
-350,16,1024,15.3,26739.0,12200,1,Apple,integrated,macOS,ultrabook,extra
-351,16,1024,15.3,29973.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-352,16,1024,15.6,8914.0,500,1,AMD,integrated,DOS,office,test
-353,16,1024,15.6,12981.0,1743,1,Intel,integrated,DOS,office,train
-354,16,1024,15.6,14673.0,1100,1,Intel,integrated,DOS,ultrabook,test
-355,16,1024,15.6,16795.0,11937,1,Intel,discrete_nvidia,DOS,gaming,test
-356,16,1024,15.6,17571.0,1535,1,AMD,integrated,Windows 11,office,train
-357,16,1024,15.6,17801.0,500,1,AMD,integrated,DOS,office,train
-358,16,1024,15.6,18142.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-359,16,1024,15.6,23210.0,300,1,Intel,integrated,DOS,office,extra
-360,16,1024,15.6,23998.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train
-361,16,1024,15.6,23998.0,11937,1,Intel,discrete_nvidia,DOS,gaming,test
-362,16,1024,15.6,23998.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-363,16,1024,15.6,24417.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-364,16,1024,15.6,24951.0,10752,1,Intel,discrete_nvidia,DOS,gaming,train
-365,16,1024,15.6,36447.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train
-366,16,1024,15.6,36447.0,11937,1,Intel,discrete_nvidia,Windows 11,gaming,test
-367,16,1024,16.0,12692.0,786,3,AMD,integrated,DOS,ultrabook,train
-368,16,1024,16.0,15873.0,300,1,Intel,integrated,Windows 11,office,train
-369,16,1024,16.0,16133.0,1100,1,Intel,integrated,DOS,ultrabook,train
-370,16,1024,16.0,16795.0,300,1,Intel,integrated,DOS,office,train
-371,16,1024,16.0,16795.0,9122,1,Intel,discrete_nvidia,DOS,gaming,test
-372,16,1024,16.0,17571.0,1535,1,AMD,integrated,Windows 11,office,test
-373,16,1024,16.0,17834.0,1100,1,Intel,integrated,Linux,business,train
-374,16,1024,16.0,18050.0,1535,1,AMD,integrated,DOS,ultrabook,train
-375,16,1024,16.0,18050.0,1535,1,AMD,integrated,Windows 11,ultrabook,train
-376,16,1024,16.0,18142.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-377,16,1024,16.0,19299.0,1100,1,Intel,integrated,DOS,ultrabook,test
-378,16,1024,16.0,19487.0,4044,1,Intel,integrated,Linux,business,train
-379,16,1024,16.0,20021.0,2500,1,Intel,integrated,DOS,ultrabook,test
-380,16,1024,16.0,20188.0,1100,3,Intel,integrated,DOS,ultrabook,train
-381,16,1024,16.0,22164.0,500,1,AMD,integrated,Windows 11,office,train
-382,16,1024,16.0,22164.0,2303,1,AMD,integrated,Windows 11,office,extra
-383,16,1024,16.0,23210.0,1743,1,Intel,integrated,Windows 11,office,train
-384,16,1024,16.0,23210.0,11937,1,Intel,discrete_nvidia,Windows 11,gaming,train
-385,16,1024,16.0,23670.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train
-386,16,1024,16.0,23670.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-387,16,1024,16.0,23998.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-388,16,1024,16.0,24417.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train
-389,16,1024,16.0,24417.0,9122,1,Intel,discrete_nvidia,DOS,gaming,test
-390,16,1024,16.0,24417.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-391,16,1024,16.0,24946.0,2565,3,AMD,integrated,DOS,ultrabook,train
-392,16,1024,16.0,24946.0,11937,1,AMD,discrete_nvidia,DOS,office,train
-393,16,1024,16.0,25810.0,1743,1,Intel,integrated,DOS,office,extra
-394,16,1024,16.0,25840.0,2500,1,Intel,integrated,Windows 11,ultrabook,train
-395,16,1024,16.0,26375.0,1100,1,Intel,integrated,Windows 11,business,train
-396,16,1024,16.0,27046.0,1743,1,Intel,integrated,DOS,office,test
-397,16,1024,16.0,27968.0,9122,1,AMD,discrete_nvidia,DOS,gaming,train
-398,16,1024,16.0,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,test
-399,16,1024,16.0,29331.0,13564,1,AMD,discrete_nvidia,DOS,office,train
-400,16,1024,16.0,30748.0,3843,1,Intel,integrated,Windows 11,ultrabook,train
-401,16,1024,16.0,33404.0,13564,1,Intel,discrete_nvidia,DOS,gaming,test
-402,16,1024,16.0,49531.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train
-403,16,1024,16.0,49531.0,16739,1,AMD,discrete_nvidia,DOS,gaming,train
-404,16,1024,16.0,55709.0,13564,3,Intel,discrete_nvidia,DOS,gaming,test
-405,16,1024,17.3,14673.0,1100,1,Intel,integrated,DOS,office,train
-406,16,1024,17.3,14917.0,1100,1,Intel,integrated,DOS,office,train
-407,16,1024,17.3,16795.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train
-408,16,1024,17.3,18142.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train
-409,16,1024,17.3,18142.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train
-410,16,1024,17.3,18142.0,11937,1,Intel,discrete_nvidia,DOS,gaming,extra
-411,16,1024,17.3,22664.0,2281,1,AMD,integrated,DOS,office,train
-412,16,1024,17.3,22664.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train
-413,16,1024,17.3,23210.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-414,16,1024,17.3,23998.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train
-415,16,1024,17.3,23998.0,9122,1,Intel,discrete_nvidia,DOS,gaming,test
-416,16,1024,17.3,23998.0,11937,1,Intel,discrete_nvidia,DOS,gaming,extra
-417,16,1024,17.3,27968.0,9122,1,AMD,discrete_nvidia,DOS,gaming,test
-418,16,1024,17.3,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train
-419,16,1024,17.3,33404.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-420,16,1024,18.0,27968.0,9122,1,AMD,discrete_nvidia,DOS,gaming,train
-421,16,1024,18.0,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,extra
-422,16,1024,18.0,47996.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-423,16,1024,18.0,49531.0,11937,1,AMD,discrete_nvidia,DOS,gaming,test
-424,16,1024,18.0,55709.0,21453,1,Intel,discrete_nvidia,DOS,gaming,train
-425,16,1024,18.0,58687.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-426,18,512,16.2,24787.0,24700,1,Apple,integrated,macOS,ultrabook,test
-427,24,512,14.0,18255.0,1415,3,AMD,integrated,Windows 11,ultrabook,train
-428,24,512,14.2,32703.0,11000,1,Apple,integrated,macOS,ultrabook,train
-429,24,512,15.3,19067.0,19000,1,Apple,integrated,macOS,ultrabook,train
-430,24,512,15.6,28995.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-431,24,512,15.6,31589.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train
-432,24,512,15.6,31589.0,11937,1,Intel,discrete_nvidia,DOS,gaming,extra
-433,24,512,16.2,32703.0,14000,1,Apple,integrated,macOS,ultrabook,train
-434,24,1024,14.2,48736.0,14200,1,Apple,integrated,macOS,ultrabook,train
-435,24,1024,16.0,20021.0,2500,1,Intel,integrated,Windows 11,ultrabook,extra
-436,24,1024,16.0,26324.0,2565,3,AMD,integrated,DOS,office,train
-437,24,1024,16.2,48736.0,17000,1,Apple,integrated,macOS,ultrabook,extra
-438,24,2048,14.2,48736.0,14200,1,Apple,integrated,macOS,ultrabook,extra
-439,32,512,14.0,13129.0,1415,3,AMD,integrated,DOS,ultrabook,train
-440,32,512,14.0,13842.0,1743,1,Intel,integrated,DOS,business,test
-441,32,512,14.0,17571.0,1535,1,AMD,integrated,DOS,business,train
-442,32,512,14.0,17672.0,1100,1,Intel,integrated,DOS,business,train
-443,32,512,14.0,18142.0,1100,1,Intel,integrated,DOS,business,train
-444,32,512,14.0,18176.0,3388,1,Intel,integrated,Windows 11,business,train
-445,32,512,14.0,18864.0,4044,3,Intel,integrated,Windows 11,business,train
-446,32,512,14.0,20188.0,1100,3,Intel,integrated,Windows 11,ultrabook,train
-447,32,512,14.0,34194.0,1100,3,Intel,integrated,DOS,ultrabook,test
-448,32,512,15.3,18864.0,4044,3,Intel,integrated,Windows 11,business,train
-449,32,512,16.0,13780.0,1743,1,Intel,integrated,DOS,business,train
-450,32,512,16.0,16706.0,1100,1,Intel,integrated,DOS,business,train
-451,32,512,16.0,17571.0,1535,1,AMD,integrated,DOS,business,train
-452,32,512,16.0,22164.0,2303,1,AMD,integrated,DOS,business,train
-453,32,512,16.0,23998.0,1100,1,Intel,integrated,DOS,business,train
-454,32,512,16.0,49531.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train
-455,32,1024,13.3,35961.0,1100,3,Intel,integrated,Windows 11,ultrabook,train
-456,32,1024,13.3,54901.0,11018,3,AMD,integrated,Windows 11,gaming,test
-457,32,1024,13.4,54901.0,11018,1,AMD,integrated,Windows 11,gaming,train
-458,32,1024,14.0,14673.0,1100,3,Intel,integrated,DOS,ultrabook,train
-459,32,1024,14.0,14673.0,1100,3,Intel,integrated,Windows 11,ultrabook,train
-460,32,1024,14.0,18142.0,1100,1,Intel,integrated,DOS,business,train
-461,32,1024,14.0,18255.0,1415,3,AMD,integrated,DOS,ultrabook,train
-462,32,1024,14.0,18255.0,1415,3,AMD,integrated,Windows 11,ultrabook,train
-463,32,1024,14.0,18864.0,4044,1,Intel,integrated,Windows 11,business,train
-464,32,1024,14.0,18864.0,4044,3,Intel,integrated,Windows 11,business,extra
-465,32,1024,14.0,18864.0,4044,3,Intel,integrated,Windows 11,office,train
-466,32,1024,14.0,18864.0,4044,3,Intel,integrated,Windows 11,ultrabook,train
-467,32,1024,14.0,19283.0,4044,3,Intel,integrated,Windows 11,business,train
-468,32,1024,14.0,20021.0,2500,3,Intel,integrated,DOS,office,train
-469,32,1024,14.0,20188.0,1100,3,Intel,integrated,DOS,ultrabook,extra
-470,32,1024,14.0,28089.0,2378,1,Intel,integrated,Windows 11,business,train
-471,32,1024,14.0,28119.0,6653,3,Intel,integrated,Windows 11,ultrabook,train
-472,32,1024,14.0,28160.0,3666,3,Qualcomm,integrated,Windows 11,ultrabook,train
-473,32,1024,14.0,29331.0,11937,3,AMD,discrete_nvidia,DOS,gaming,train
-474,32,1024,14.0,30748.0,3843,1,Intel,integrated,DOS,ultrabook,test
-475,32,1024,14.0,30748.0,3843,1,Intel,integrated,Windows 11,business,train
-476,32,1024,14.0,30748.0,3843,3,Intel,integrated,Windows 11,ultrabook,train
-477,32,1024,14.0,33673.0,6653,3,Intel,integrated,Windows 11,ultrabook,train
-478,32,1024,14.0,34194.0,3843,3,Intel,integrated,Windows 11,ultrabook,train
-479,32,1024,14.0,35961.0,1100,3,Intel,integrated,Windows 11,ultrabook,train
-480,32,1024,14.0,36401.0,1100,3,Intel,integrated,Windows 11,ultrabook,test
-481,32,1024,14.0,37085.0,811,3,Qualcomm,integrated,Windows 11,office,train
-482,32,1024,14.2,20021.0,500,3,Intel,integrated,DOS,office,test
-483,32,1024,14.2,24465.0,2500,3,Intel,integrated,DOS,office,train
-484,32,1024,14.2,24465.0,2500,3,Intel,integrated,DOS,ultrabook,train
-485,32,1024,14.6,20021.0,2500,3,Intel,integrated,Windows 11,ultrabook,train
-486,32,1024,14.6,24465.0,2500,3,Intel,integrated,Windows 11,ultrabook,train
-487,32,1024,14.6,27818.0,1100,3,Intel,integrated,Windows 11,ultrabook,test
-488,32,1024,15.1,29973.0,11937,3,Intel,discrete_nvidia,DOS,gaming,train
-489,32,1024,15.1,29973.0,13564,3,Intel,discrete_nvidia,DOS,gaming,train
-490,32,1024,15.1,43592.0,13564,3,Intel,discrete_nvidia,Windows 11,gaming,train
-491,32,1024,15.3,34140.0,9122,3,Intel,discrete_nvidia,Windows 11,ultrabook,train
-492,32,1024,15.3,58687.0,13564,3,Intel,discrete_nvidia,Windows 11,gaming,train
-493,32,1024,15.6,16795.0,300,1,Intel,integrated,DOS,office,test
-494,32,1024,15.6,29973.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-495,32,1024,16.0,17571.0,1535,1,AMD,integrated,DOS,business,train
-496,32,1024,16.0,18255.0,1415,1,AMD,integrated,DOS,ultrabook,train
-497,32,1024,16.0,20188.0,1100,3,Intel,integrated,DOS,ultrabook,test
-498,32,1024,16.0,20188.0,1100,3,Intel,integrated,Windows 11,office,test
-499,32,1024,16.0,23998.0,1100,1,Intel,integrated,DOS,business,train
-500,32,1024,16.0,23998.0,1100,1,Intel,integrated,Windows 11,business,test
-501,32,1024,16.0,23998.0,11937,1,Intel,discrete_nvidia,DOS,office,train
-502,32,1024,16.0,24946.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train
-503,32,1024,16.0,28286.0,500,1,AMD,integrated,Windows 11,office,train
-504,32,1024,16.0,28286.0,500,1,AMD,integrated,Windows 11,ultrabook,test
-505,32,1024,16.0,29331.0,3335,3,AMD,integrated,Windows 11,ultrabook,train
-506,32,1024,16.0,29331.0,13564,1,AMD,discrete_nvidia,DOS,office,train
-507,32,1024,16.0,30748.0,3843,1,Intel,integrated,Windows 11,business,train
-508,32,1024,16.0,30748.0,8125,1,Intel,discrete_nvidia,Windows 11,ultrabook,train
-509,32,1024,16.0,30748.0,11937,3,Intel,discrete_nvidia,DOS,gaming,extra
-510,32,1024,16.0,30748.0,13564,3,Intel,discrete_nvidia,DOS,gaming,train
-511,32,1024,16.0,31463.0,11937,3,AMD,discrete_nvidia,DOS,gaming,train
-512,32,1024,16.0,34194.0,8125,1,Intel,discrete_nvidia,Windows 11,ultrabook,train
-513,32,1024,16.0,34194.0,11937,1,Intel,discrete_nvidia,Windows 11,ultrabook,train
-514,32,1024,16.0,34941.0,11937,3,AMD,discrete_nvidia,Windows 11,gaming,train
-515,32,1024,16.0,34941.0,16739,3,AMD,discrete_nvidia,Windows 11,gaming,train
-516,32,1024,16.0,35961.0,1100,3,Intel,integrated,Windows 11,office,train
-517,32,1024,16.0,35961.0,13564,3,Intel,discrete_nvidia,DOS,gaming,test
-518,32,1024,16.0,35961.0,16739,3,Intel,discrete_nvidia,DOS,gaming,test
-519,32,1024,16.0,35961.0,24483,3,Intel,discrete_nvidia,Windows 11,gaming,train
-520,32,1024,16.0,43592.0,13564,1,Intel,discrete_nvidia,Windows 11,gaming,test
-521,32,1024,16.0,47996.0,16739,1,Intel,discrete_nvidia,DOS,gaming,train
-522,32,1024,16.0,47996.0,21453,1,Intel,discrete_nvidia,Windows 11,gaming,train
-523,32,1024,16.0,49531.0,16739,1,AMD,discrete_nvidia,DOS,gaming,test
-524,32,1024,16.0,49531.0,21453,1,AMD,discrete_nvidia,DOS,gaming,test
-525,32,1024,16.0,55709.0,16739,3,Intel,discrete_nvidia,DOS,gaming,train
-526,32,1024,17.0,55709.0,16739,1,Intel,discrete_nvidia,DOS,gaming,test
-527,32,1024,17.0,55709.0,21453,1,Intel,discrete_nvidia,DOS,gaming,train
-528,32,1024,17.3,23210.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-529,32,1024,17.3,23670.0,11937,1,Intel,discrete_nvidia,DOS,gaming,extra
-530,32,1024,17.3,23998.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-531,32,1024,17.3,33404.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train
-532,32,1024,17.3,33404.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-533,32,1024,17.3,36447.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-534,32,1024,18.0,18255.0,500,1,AMD,integrated,DOS,office,train
-535,32,1024,18.0,18255.0,1415,1,AMD,integrated,DOS,office,test
-536,32,1024,18.0,27968.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train
-537,32,1024,18.0,55709.0,21453,1,Intel,discrete_nvidia,DOS,gaming,train
-538,32,1024,18.0,58687.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train
-539,32,1024,18.0,58687.0,16739,1,Intel,discrete_nvidia,DOS,gaming,train
-540,32,1024,18.0,58687.0,21453,1,Intel,discrete_nvidia,DOS,gaming,train
-541,32,2048,14.0,18864.0,4044,3,Intel,integrated,Windows 11,business,train
-542,32,2048,14.0,28119.0,6653,3,Intel,integrated,Windows 11,ultrabook,train
-543,32,2048,14.0,36401.0,1100,3,Intel,integrated,Windows 11,ultrabook,train
-544,32,2048,16.0,28286.0,500,1,AMD,integrated,Windows 11,office,train
-545,32,2048,16.0,29331.0,3335,3,AMD,integrated,Windows 11,ultrabook,train
-546,32,2048,16.0,58687.0,21453,3,Intel,discrete_nvidia,Windows 11,gaming,train
-547,32,2048,16.0,58687.0,24483,3,Intel,discrete_nvidia,Windows 11,gaming,test
-548,36,1024,16.2,36225.0,15200,1,Apple,integrated,macOS,ultrabook,train
-549,36,1024,16.2,38391.0,18400,1,Apple,integrated,macOS,ultrabook,train
-550,36,2048,16.2,57513.0,24500,1,Apple,integrated,macOS,ultrabook,train
-551,48,512,16.2,32703.0,14000,1,Apple,integrated,macOS,ultrabook,test
-552,48,1024,16.0,44659.0,811,3,Qualcomm,integrated,Windows 11,office,train
-553,48,1024,16.0,44659.0,3666,3,Qualcomm,integrated,Windows 11,ultrabook,extra
-554,48,1024,16.2,48736.0,17000,1,Apple,integrated,macOS,ultrabook,extra
-555,48,2048,16.2,57513.0,29000,1,Apple,integrated,macOS,ultrabook,test
-556,64,1024,13.3,54901.0,11018,3,AMD,integrated,Windows 11,gaming,test
-557,64,1024,16.0,34941.0,21453,3,AMD,discrete_nvidia,Windows 11,gaming,train
-558,64,2048,14.2,36225.0,15200,1,Apple,integrated,macOS,ultrabook,test
+﻿id,ram_gb,storage_gb,screen_size_inch,cpu_rate,gpu_rate,panel_class_ord,cpu_brand,gpu_type,os,category,split,is_extra
+0,8,256,13.0,12803.0,2500,1,Apple,integrated,macOS,ultrabook,train,False
+1,8,256,14.0,11603.0,1100,1,Intel,integrated,Windows 11,office,train,False
+2,8,256,14.1,3005.0,242,1,Intel,integrated,Windows 11,office,train,False
+3,8,256,15.6,1763.0,300,1,Intel,integrated,DOS,office,train,False
+4,8,256,15.6,3307.0,300,1,Intel,integrated,Windows 11,business,test,False
+5,8,256,15.6,4003.0,109,1,Intel,integrated,Windows 11,office,train,False
+6,8,256,15.6,4003.0,300,1,Intel,integrated,Windows 11,office,train,False
+7,8,256,15.6,5306.0,300,1,Intel,integrated,DOS,office,train,False
+8,8,256,15.6,5306.0,300,1,Intel,integrated,Windows 11,office,train,False
+9,8,256,15.6,5351.0,1100,1,Intel,integrated,DOS,office,train,False
+10,8,256,15.6,8416.0,515,1,AMD,integrated,DOS,office,train,False
+11,8,256,15.6,8426.0,300,0,Intel,integrated,DOS,office,train,False
+12,8,256,15.6,9285.0,515,1,AMD,integrated,DOS,office,train,False
+13,8,256,15.6,9585.0,300,0,Intel,integrated,DOS,office,train,False
+14,8,256,15.6,10093.0,300,1,Intel,integrated,Windows 11,office,train,False
+15,8,256,15.6,11001.0,300,0,Intel,integrated,DOS,office,train,False
+16,8,256,15.6,11001.0,300,1,Intel,integrated,DOS,office,train,False
+17,8,256,15.6,12335.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+18,8,256,15.6,12981.0,300,1,Intel,integrated,DOS,office,train,False
+19,8,256,15.6,15075.0,1100,1,Intel,integrated,DOS,office,train,False
+20,8,256,15.6,20909.0,300,1,Intel,integrated,DOS,office,train,False
+21,8,256,15.6,20909.0,300,1,Intel,integrated,Windows 11,office,test,False
+22,8,256,16.0,8426.0,300,1,Intel,integrated,DOS,office,train,False
+23,8,512,13.0,12803.0,2500,1,Apple,integrated,macOS,ultrabook,train,False
+24,8,512,14.0,13780.0,1743,1,Intel,integrated,DOS,business,train,False
+25,8,512,14.0,16827.0,1535,1,AMD,integrated,DOS,ultrabook,train,False
+26,8,512,14.0,17672.0,500,1,Intel,integrated,Windows 11,office,train,False
+27,8,512,15.3,16795.0,300,1,Intel,integrated,DOS,office,train,False
+28,8,512,15.3,16795.0,500,1,Intel,integrated,DOS,office,train,False
+29,8,512,15.3,18142.0,1100,1,Intel,integrated,DOS,office,train,False
+30,8,512,15.6,5306.0,300,1,Intel,integrated,DOS,office,test,False
+31,8,512,15.6,8416.0,515,0,AMD,integrated,DOS,office,train,False
+32,8,512,15.6,8416.0,515,1,AMD,integrated,DOS,office,train,False
+33,8,512,15.6,8914.0,515,1,AMD,integrated,Windows 11,office,test,False
+34,8,512,15.6,9285.0,500,1,AMD,integrated,DOS,office,train,False
+35,8,512,15.6,9285.0,515,1,AMD,integrated,DOS,office,train,False
+36,8,512,15.6,9285.0,515,1,AMD,integrated,Windows 11,office,train,False
+37,8,512,15.6,10200.0,1100,1,Intel,integrated,DOS,office,train,False
+38,8,512,15.6,10548.0,1100,1,Intel,integrated,DOS,office,test,False
+39,8,512,15.6,10744.0,500,0,AMD,integrated,DOS,office,test,False
+40,8,512,15.6,10744.0,500,1,AMD,integrated,DOS,office,train,False
+41,8,512,15.6,11001.0,300,0,Intel,integrated,DOS,office,train,False
+42,8,512,15.6,14917.0,1100,1,Intel,integrated,DOS,ultrabook,test,False
+43,8,512,15.6,15075.0,1100,1,Intel,integrated,DOS,office,train,False
+44,8,512,15.6,15114.0,500,1,AMD,integrated,DOS,office,test,False
+45,8,512,15.6,15114.0,500,1,AMD,integrated,Windows 11,office,train,False
+46,8,512,15.6,17571.0,1535,1,AMD,integrated,Windows 11,office,train,False
+47,8,512,15.6,17610.0,8125,1,Intel,discrete_nvidia,unknown,gaming,train,False
+48,8,512,15.6,18142.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+49,8,512,15.6,18142.0,1100,1,Intel,integrated,Windows 11,ultrabook,train,False
+50,8,512,15.6,26517.0,4497,1,AMD,discrete_nvidia,DOS,gaming,train,False
+51,8,512,15.6,28261.0,2808,1,AMD,integrated,DOS,office,test,False
+52,8,512,15.6,28286.0,4497,1,AMD,discrete_nvidia,DOS,gaming,train,False
+53,8,512,16.0,7356.0,500,1,AMD,integrated,Windows 11,office,train,False
+54,8,512,16.0,10093.0,300,1,Intel,integrated,Windows 11,office,train,False
+55,8,512,16.0,12981.0,1743,1,Intel,integrated,DOS,office,train,False
+56,8,512,16.0,16706.0,1100,1,Intel,integrated,DOS,business,train,False
+57,8,512,16.0,17571.0,1535,1,AMD,integrated,Windows 11,office,train,False
+58,8,512,17.3,10548.0,1100,1,Intel,integrated,DOS,office,train,False
+59,8,512,17.3,15873.0,3220,1,Intel,discrete_nvidia,DOS,gaming,test,False
+60,8,512,17.3,15873.0,4497,1,Intel,discrete_nvidia,DOS,gaming,train,False
+61,16,256,15.3,23592.0,7800,1,Apple,integrated,macOS,ultrabook,train,False
+62,16,256,15.6,2911.0,300,1,Intel,integrated,Windows 11,office,train,False
+63,16,256,15.6,9285.0,515,1,AMD,integrated,DOS,office,train,False
+64,16,256,15.6,15114.0,500,1,AMD,integrated,Windows 11,office,train,False
+65,16,512,13.3,17853.0,1527,1,AMD,integrated,DOS,business,train,False
+66,16,512,13.4,5351.0,1100,1,Intel,integrated,Windows 11,office,train,False
+67,16,512,13.5,5351.0,1100,1,Intel,integrated,Windows 11,office,test,False
+68,16,512,13.6,23592.0,7800,1,Apple,integrated,macOS,ultrabook,train,False
+69,16,512,13.6,26739.0,9000,1,Apple,integrated,macOS,ultrabook,train,False
+70,16,512,13.6,26739.0,12200,1,Apple,integrated,macOS,ultrabook,train,False
+71,16,512,14.0,12425.0,300,1,Intel,integrated,DOS,office,train,False
+72,16,512,14.0,12425.0,500,1,Intel,integrated,Windows 11,office,train,False
+73,16,512,14.0,12601.0,500,1,AMD,integrated,Windows 11,office,train,False
+74,16,512,14.0,12692.0,786,1,AMD,integrated,DOS,office,train,False
+75,16,512,14.0,12692.0,786,1,AMD,integrated,DOS,ultrabook,train,False
+76,16,512,14.0,13129.0,1415,1,AMD,integrated,DOS,ultrabook,test,False
+77,16,512,14.0,13129.0,1415,3,AMD,integrated,DOS,ultrabook,test,False
+78,16,512,14.0,13780.0,1743,1,Intel,integrated,Windows 11,business,train,False
+79,16,512,14.0,13842.0,1743,1,Intel,integrated,DOS,business,train,False
+80,16,512,14.0,13842.0,1743,1,Intel,integrated,Windows 11,business,test,False
+81,16,512,14.0,14743.0,1100,3,Intel,integrated,DOS,ultrabook,train,False
+82,16,512,14.0,14917.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+83,16,512,14.0,15873.0,300,1,Intel,integrated,Windows 11,office,train,False
+84,16,512,14.0,15873.0,300,1,Intel,integrated,Windows 11,ultrabook,train,False
+85,16,512,14.0,16133.0,1100,1,Intel,integrated,Linux,business,test,False
+86,16,512,14.0,16133.0,1100,1,Intel,integrated,Windows 11,business,train,False
+87,16,512,14.0,16706.0,1100,1,Intel,integrated,DOS,business,train,False
+88,16,512,14.0,16827.0,1535,1,AMD,integrated,DOS,ultrabook,train,False
+89,16,512,14.0,17351.0,1100,1,Intel,integrated,Linux,business,train,False
+90,16,512,14.0,17571.0,1535,1,AMD,integrated,DOS,business,train,False
+91,16,512,14.0,17672.0,1100,1,Intel,integrated,DOS,business,test,False
+92,16,512,14.0,17834.0,1100,1,Intel,integrated,Linux,business,train,False
+93,16,512,14.0,17903.0,2500,3,Intel,integrated,DOS,office,train,False
+94,16,512,14.0,18142.0,1100,1,Intel,integrated,DOS,business,train,False
+95,16,512,14.0,18526.0,1527,1,AMD,integrated,DOS,office,train,False
+96,16,512,14.0,19299.0,1100,3,Intel,integrated,DOS,ultrabook,test,False
+97,16,512,14.0,20021.0,1100,1,Intel,integrated,Windows 11,business,train,False
+98,16,512,14.0,20021.0,2500,1,Intel,integrated,Windows 11,business,test,False
+99,16,512,14.0,20123.0,1527,1,AMD,integrated,DOS,office,train,False
+100,16,512,14.0,20123.0,2303,1,AMD,integrated,DOS,office,train,False
+101,16,512,14.0,20188.0,1100,3,Intel,integrated,DOS,ultrabook,train,False
+102,16,512,14.0,20909.0,500,1,Intel,integrated,Windows 11,office,train,False
+103,16,512,14.0,20909.0,1743,1,Intel,integrated,Windows 11,office,train,False
+104,16,512,14.0,21942.0,2500,3,Intel,integrated,DOS,office,train,False
+105,16,512,14.0,22695.0,933,3,Qualcomm,integrated,Windows 11,ultrabook,train,False
+106,16,512,14.0,23998.0,500,1,Intel,integrated,Windows 11,business,train,False
+107,16,512,14.0,23998.0,1100,1,Intel,integrated,DOS,business,train,False
+108,16,512,14.0,24465.0,2500,1,Intel,integrated,DOS,business,test,False
+109,16,512,14.0,25810.0,1743,1,Intel,integrated,Windows 11,business,test,False
+110,16,512,14.0,28089.0,2378,3,Intel,integrated,DOS,ultrabook,train,False
+111,16,512,14.0,28160.0,3666,3,Qualcomm,integrated,Windows 11,gaming,train,False
+112,16,512,14.0,29066.0,2808,1,AMD,integrated,Windows 11,business,train,False
+113,16,512,14.0,30748.0,3843,1,Intel,integrated,DOS,business,train,False
+114,16,512,14.0,30748.0,3843,1,Intel,integrated,DOS,ultrabook,train,False
+115,16,512,14.0,30748.0,3843,3,Intel,integrated,Windows 11,business,train,False
+116,16,512,14.0,30748.0,3843,3,Intel,integrated,Windows 11,ultrabook,train,False
+117,16,512,14.1,12425.0,1743,1,Intel,integrated,Windows 11,office,train,False
+118,16,512,15.1,29973.0,9122,3,Intel,discrete_nvidia,DOS,gaming,test,False
+119,16,512,15.3,16795.0,300,1,Intel,integrated,DOS,office,train,False
+120,16,512,15.3,18287.0,1527,1,AMD,integrated,DOS,office,train,True
+121,16,512,15.3,20659.0,2303,1,AMD,integrated,Windows 11,office,train,True
+122,16,512,15.3,23210.0,300,1,Intel,integrated,DOS,office,train,False
+123,16,512,15.3,23592.0,7800,1,Apple,integrated,macOS,ultrabook,train,True
+124,16,512,15.3,23998.0,1100,1,Intel,integrated,DOS,office,train,True
+125,16,512,15.6,2911.0,300,1,Intel,integrated,Windows 11,office,train,False
+126,16,512,15.6,4003.0,300,1,Intel,integrated,Windows 11,office,train,False
+127,16,512,15.6,4003.0,350,1,Intel,integrated,Windows 11,office,train,False
+128,16,512,15.6,6772.0,500,1,AMD,integrated,Windows 11,office,train,False
+129,16,512,15.6,6772.0,693,1,AMD,integrated,Windows 10,office,train,False
+130,16,512,15.6,8914.0,500,1,AMD,integrated,DOS,office,train,False
+131,16,512,15.6,8914.0,515,1,AMD,integrated,DOS,office,test,False
+132,16,512,15.6,8914.0,515,1,AMD,integrated,Windows 11,office,train,False
+133,16,512,15.6,9027.0,515,1,AMD,integrated,DOS,office,train,False
+134,16,512,15.6,9285.0,515,1,AMD,integrated,DOS,office,train,False
+135,16,512,15.6,10200.0,1100,1,Intel,integrated,DOS,office,test,False
+136,16,512,15.6,11254.0,1017,1,AMD,discrete_amd,Windows 11,office,train,True
+137,16,512,15.6,11805.0,1100,1,Intel,integrated,DOS,office,train,False
+138,16,512,15.6,12284.0,4497,1,AMD,discrete_nvidia,DOS,gaming,train,True
+139,16,512,15.6,12335.0,1100,1,Intel,integrated,DOS,office,train,False
+140,16,512,15.6,12425.0,300,1,Intel,integrated,DOS,office,train,False
+141,16,512,15.6,12425.0,300,1,Intel,integrated,Windows 11,office,train,False
+142,16,512,15.6,12425.0,500,1,Intel,integrated,Windows 11,business,train,False
+143,16,512,15.6,12425.0,1743,1,Intel,integrated,Windows 11,business,train,False
+144,16,512,15.6,12425.0,1743,1,Intel,integrated,Windows 11,office,train,False
+145,16,512,15.6,12955.0,1743,1,Intel,integrated,Windows 11,office,train,False
+146,16,512,15.6,12981.0,300,1,Intel,integrated,Windows 11,office,train,False
+147,16,512,15.6,13780.0,1743,1,Intel,integrated,Windows 11,office,train,False
+148,16,512,15.6,13842.0,1743,1,Intel,integrated,DOS,office,train,False
+149,16,512,15.6,14673.0,300,1,Intel,integrated,Windows 11,office,train,False
+150,16,512,15.6,14673.0,1100,1,Intel,integrated,DOS,office,train,False
+151,16,512,15.6,14673.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+152,16,512,15.6,14673.0,1100,1,Intel,integrated,Windows 11,ultrabook,train,False
+153,16,512,15.6,14917.0,1100,1,Intel,integrated,DOS,office,train,False
+154,16,512,15.6,14917.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+155,16,512,15.6,14917.0,1100,1,Intel,integrated,Windows 11,office,train,False
+156,16,512,15.6,15075.0,1100,1,Intel,integrated,DOS,office,train,False
+157,16,512,15.6,15114.0,500,1,AMD,integrated,DOS,office,test,False
+158,16,512,15.6,15114.0,500,1,AMD,integrated,Windows 11,office,train,False
+159,16,512,15.6,15178.0,500,1,AMD,integrated,Windows 11,business,train,True
+160,16,512,15.6,15630.0,500,1,Intel,integrated,Windows 11,business,train,False
+161,16,512,15.6,15873.0,4497,1,Intel,discrete_nvidia,DOS,gaming,train,True
+162,16,512,15.6,15873.0,4497,1,Intel,discrete_nvidia,Windows 11,gaming,train,False
+163,16,512,15.6,15873.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train,True
+164,16,512,15.6,16600.0,500,1,AMD,integrated,Windows 11,office,train,False
+165,16,512,15.6,16600.0,1017,1,AMD,discrete_amd,Windows 11,office,train,True
+166,16,512,15.6,16795.0,300,0,Intel,integrated,DOS,office,train,False
+167,16,512,15.6,16795.0,300,1,Intel,integrated,DOS,office,test,False
+168,16,512,15.6,16795.0,8125,1,Intel,discrete_nvidia,Windows 11,gaming,train,False
+169,16,512,15.6,16795.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,False
+170,16,512,15.6,16795.0,9122,1,Intel,discrete_nvidia,Windows 11,gaming,train,False
+171,16,512,15.6,16827.0,1535,1,AMD,integrated,DOS,ultrabook,train,True
+172,16,512,15.6,16929.0,500,1,AMD,integrated,DOS,office,train,True
+173,16,512,15.6,17801.0,500,1,AMD,integrated,DOS,office,test,False
+174,16,512,15.6,17801.0,500,1,AMD,integrated,Windows 11,office,test,False
+175,16,512,15.6,18142.0,1100,1,Intel,integrated,DOS,ultrabook,train,True
+176,16,512,15.6,18142.0,4497,1,Intel,discrete_nvidia,DOS,gaming,train,True
+177,16,512,15.6,18142.0,4497,1,Intel,discrete_nvidia,DOS,office,train,True
+178,16,512,15.6,18142.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train,True
+179,16,512,15.6,18142.0,8125,1,Intel,discrete_nvidia,DOS,office,train,True
+180,16,512,15.6,18142.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,True
+181,16,512,15.6,20021.0,2500,1,Intel,integrated,DOS,office,train,True
+182,16,512,15.6,20659.0,2303,1,AMD,integrated,DOS,ultrabook,test,False
+183,16,512,15.6,22595.0,4497,1,AMD,discrete_nvidia,DOS,gaming,train,True
+184,16,512,15.6,23210.0,300,0,Intel,integrated,DOS,office,train,False
+185,16,512,15.6,23210.0,300,1,Intel,integrated,DOS,office,train,True
+186,16,512,15.6,23210.0,300,3,Intel,integrated,DOS,office,train,False
+187,16,512,15.6,23210.0,4497,0,Intel,discrete_nvidia,Windows 11,office,test,False
+188,16,512,15.6,23210.0,11959,1,Intel,discrete_nvidia,DOS,gaming,train,False
+189,16,512,15.6,23670.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+190,16,512,15.6,23998.0,1100,1,Intel,integrated,DOS,ultrabook,train,True
+191,16,512,15.6,23998.0,8125,1,Intel,discrete_nvidia,DOS,gaming,test,False
+192,16,512,15.6,23998.0,8125,1,Intel,discrete_nvidia,DOS,office,train,True
+193,16,512,15.6,23998.0,9122,1,Intel,discrete_nvidia,Windows 11,gaming,train,False
+194,16,512,15.6,23998.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+195,16,512,15.6,23998.0,11937,1,Intel,discrete_nvidia,Windows 11,gaming,train,False
+196,16,512,15.6,23998.0,13564,1,Intel,discrete_nvidia,DOS,gaming,test,False
+197,16,512,15.6,25046.0,11937,1,AMD,discrete_nvidia,Windows 11,gaming,train,False
+198,16,512,15.6,26000.0,8125,1,Intel,discrete_nvidia,DOS,gaming,test,False
+199,16,512,15.6,26517.0,4497,1,AMD,discrete_nvidia,DOS,gaming,train,True
+200,16,512,15.6,27046.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+201,16,512,15.6,28286.0,4497,1,AMD,discrete_nvidia,DOS,gaming,train,True
+202,16,512,15.6,29757.0,2808,1,AMD,integrated,DOS,office,train,True
+203,16,512,15.6,29973.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+204,16,512,15.6,36447.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,False
+205,16,512,15.6,36447.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+208,16,512,16.0,11001.0,300,1,Intel,integrated,DOS,business,train,False
+209,16,512,16.0,11805.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+210,16,512,16.0,12425.0,300,1,Intel,integrated,Windows 11,office,train,False
+211,16,512,16.0,12425.0,1743,1,Intel,integrated,DOS,office,train,False
+212,16,512,16.0,12425.0,1743,1,Intel,integrated,Windows 11,office,test,False
+213,16,512,16.0,12601.0,500,1,AMD,integrated,Windows 11,office,train,False
+214,16,512,16.0,12692.0,786,3,AMD,integrated,DOS,ultrabook,test,False
+215,16,512,16.0,12981.0,1743,1,Intel,integrated,DOS,business,train,True
+216,16,512,16.0,12981.0,1743,1,Intel,integrated,DOS,office,train,False
+217,16,512,16.0,12981.0,1743,1,Intel,integrated,Windows 11,office,test,False
+218,16,512,16.0,13780.0,1743,1,Intel,integrated,Windows 11,business,train,False
+219,16,512,16.0,14743.0,1100,3,Intel,integrated,DOS,ultrabook,train,False
+220,16,512,16.0,14743.0,1100,3,Intel,integrated,Windows 11,ultrabook,train,False
+221,16,512,16.0,14917.0,1100,1,Intel,integrated,DOS,office,train,False
+222,16,512,16.0,14917.0,1100,1,Intel,integrated,DOS,ultrabook,test,False
+223,16,512,16.0,15018.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+224,16,512,16.0,15075.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+225,16,512,16.0,15114.0,500,1,AMD,integrated,DOS,office,train,True
+226,16,512,16.0,15114.0,500,1,AMD,integrated,Windows 11,office,train,False
+227,16,512,16.0,15873.0,300,1,Intel,integrated,DOS,ultrabook,train,False
+228,16,512,16.0,15873.0,300,1,Intel,integrated,Windows 11,ultrabook,train,False
+229,16,512,16.0,16133.0,1100,1,Intel,integrated,DOS,business,train,True
+230,16,512,16.0,16706.0,1100,1,Intel,integrated,DOS,business,train,True
+231,16,512,16.0,16795.0,300,1,Intel,integrated,DOS,business,train,True
+232,16,512,16.0,16795.0,300,1,Intel,integrated,DOS,office,train,False
+233,16,512,16.0,16795.0,300,1,Intel,integrated,DOS,ultrabook,test,False
+234,16,512,16.0,16795.0,300,1,Intel,integrated,Windows 11,ultrabook,train,False
+235,16,512,16.0,16795.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+236,16,512,16.0,16929.0,500,1,AMD,integrated,Windows 11,office,test,False
+237,16,512,16.0,17351.0,1100,1,Intel,integrated,Linux,business,train,False
+238,16,512,16.0,17571.0,1535,1,AMD,integrated,DOS,business,train,True
+239,16,512,16.0,17571.0,1535,1,AMD,integrated,DOS,office,train,True
+240,16,512,16.0,17571.0,1535,1,AMD,integrated,Windows 11,office,test,False
+241,16,512,16.0,17672.0,1100,1,Intel,integrated,DOS,business,train,True
+242,16,512,16.0,17834.0,1100,1,Intel,integrated,Windows 11,business,train,False
+243,16,512,16.0,18050.0,1535,1,AMD,integrated,DOS,ultrabook,test,False
+244,16,512,16.0,18050.0,1535,1,AMD,integrated,Windows 11,office,train,False
+245,16,512,16.0,18050.0,1535,1,AMD,integrated,Windows 11,ultrabook,test,False
+246,16,512,16.0,18142.0,300,1,Intel,integrated,DOS,office,train,False
+247,16,512,16.0,18142.0,300,1,Intel,integrated,Windows 11,office,train,False
+248,16,512,16.0,18142.0,1100,1,Intel,integrated,DOS,business,train,True
+249,16,512,16.0,18142.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+250,16,512,16.0,18142.0,4497,1,Intel,discrete_nvidia,DOS,gaming,train,True
+251,16,512,16.0,18142.0,4497,1,Intel,discrete_nvidia,DOS,office,test,False
+252,16,512,16.0,18142.0,8125,1,Intel,discrete_nvidia,DOS,gaming,test,False
+253,16,512,16.0,18142.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,False
+254,16,512,16.0,18142.0,9122,1,Intel,discrete_nvidia,DOS,office,train,False
+255,16,512,16.0,18142.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+256,16,512,16.0,18142.0,11937,1,Intel,discrete_nvidia,DOS,office,train,False
+257,16,512,16.0,18142.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+258,16,512,16.0,18142.0,13564,1,Intel,discrete_nvidia,DOS,office,train,False
+259,16,512,16.0,18255.0,1415,1,AMD,integrated,DOS,ultrabook,train,True
+260,16,512,16.0,19299.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+261,16,512,16.0,19299.0,1100,3,Intel,integrated,Windows 11,ultrabook,train,False
+262,16,512,16.0,19475.0,4044,1,Intel,integrated,DOS,business,test,False
+263,16,512,16.0,19475.0,4044,3,Intel,integrated,Windows 11,office,train,False
+264,16,512,16.0,19971.0,1415,3,AMD,integrated,DOS,ultrabook,test,False
+265,16,512,16.0,20021.0,2500,1,Intel,integrated,DOS,office,train,True
+266,16,512,16.0,20188.0,1100,3,Intel,integrated,DOS,ultrabook,train,False
+267,16,512,16.0,20659.0,8125,1,AMD,discrete_nvidia,DOS,gaming,train,True
+268,16,512,16.0,21884.0,1100,1,Intel,integrated,Windows 11,business,train,True
+269,16,512,16.0,22164.0,2303,1,AMD,integrated,DOS,business,test,False
+270,16,512,16.0,22164.0,2303,1,AMD,integrated,Windows 11,business,train,True
+271,16,512,16.0,22164.0,2303,1,AMD,integrated,Windows 11,office,train,True
+272,16,512,16.0,22664.0,500,1,AMD,integrated,DOS,ultrabook,train,True
+273,16,512,16.0,23210.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train,True
+274,16,512,16.0,23670.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,False
+275,16,512,16.0,23670.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+276,16,512,16.0,23998.0,1100,1,Intel,integrated,DOS,business,train,True
+277,16,512,16.0,23998.0,11937,1,Intel,discrete_nvidia,DOS,gaming,test,False
+278,16,512,16.0,23998.0,11937,1,Intel,discrete_nvidia,DOS,office,train,False
+279,16,512,16.0,23998.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+280,16,512,16.0,24946.0,2565,1,AMD,integrated,Windows 11,office,train,True
+281,16,512,16.0,24946.0,11937,1,AMD,discrete_nvidia,DOS,office,train,True
+282,16,512,16.0,26375.0,1100,1,Intel,integrated,Windows 11,business,train,False
+283,16,512,16.0,27968.0,500,1,AMD,integrated,DOS,office,train,True
+284,16,512,16.0,27968.0,500,3,AMD,integrated,unknown,ultrabook,train,False
+285,16,512,16.0,27968.0,2808,1,AMD,integrated,DOS,ultrabook,train,True
+286,16,512,16.0,27968.0,9122,1,AMD,discrete_nvidia,DOS,gaming,train,True
+287,16,512,16.0,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+288,16,512,16.0,28089.0,2378,1,Intel,integrated,DOS,business,train,True
+289,16,512,16.0,28089.0,2378,1,Intel,integrated,DOS,office,train,True
+290,16,512,16.0,28089.0,2378,1,Intel,integrated,DOS,ultrabook,train,True
+291,16,512,16.0,28286.0,500,1,AMD,integrated,Windows 11,ultrabook,train,False
+292,16,512,16.0,28286.0,2808,1,AMD,integrated,Windows 11,office,train,True
+293,16,512,16.0,28546.0,2808,1,AMD,integrated,Windows 11,office,train,True
+294,16,512,16.0,28728.0,1535,1,AMD,integrated,Windows 11,office,train,False
+295,16,512,16.0,28728.0,2808,1,AMD,integrated,Windows 11,office,train,True
+296,16,512,16.0,29066.0,2808,1,AMD,integrated,Windows 11,business,test,False
+297,16,512,16.0,30748.0,500,1,Intel,integrated,DOS,business,train,True
+298,16,512,16.0,30748.0,3843,1,Intel,integrated,DOS,business,train,True
+299,16,512,16.0,30748.0,4497,1,Intel,discrete_nvidia,DOS,business,test,False
+300,16,512,16.0,31463.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train,False
+301,16,512,16.0,33404.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+302,16,512,16.0,33404.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+303,16,512,16.0,49531.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+304,16,512,16.0,49531.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train,False
+305,16,512,17.3,12425.0,300,1,Intel,integrated,Windows 11,office,train,False
+306,16,512,17.3,12425.0,1743,1,Intel,integrated,Windows 11,office,test,False
+307,16,512,17.3,14673.0,1100,1,Intel,integrated,DOS,office,train,False
+308,16,512,17.3,14917.0,1100,1,Intel,integrated,DOS,office,train,False
+309,16,512,17.3,15018.0,1100,1,Intel,integrated,DOS,office,test,False
+310,16,512,17.3,15075.0,1100,1,Intel,integrated,DOS,office,train,False
+311,16,512,17.3,15873.0,4497,1,Intel,discrete_nvidia,DOS,gaming,train,False
+312,16,512,17.3,16795.0,8125,0,Intel,discrete_nvidia,DOS,gaming,train,False
+313,16,512,17.3,16795.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train,False
+314,16,512,17.3,18142.0,4497,1,Intel,discrete_nvidia,DOS,gaming,train,False
+315,16,512,17.3,18501.0,8125,1,AMD,discrete_nvidia,DOS,gaming,train,False
+316,16,512,17.3,20659.0,8125,1,AMD,discrete_nvidia,DOS,gaming,train,False
+317,16,512,17.3,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+318,16,512,17.3,28089.0,8125,1,Intel,discrete_nvidia,DOS,office,train,False
+319,16,512,18.0,18255.0,1415,1,AMD,integrated,DOS,office,test,False
+320,16,512,18.0,27968.0,500,1,AMD,integrated,DOS,office,train,False
+321,16,512,18.0,27968.0,9122,1,AMD,discrete_nvidia,DOS,gaming,train,False
+322,16,512,18.0,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+323,16,512,18.0,27968.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train,False
+324,16,512,18.0,43592.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+325,16,512,18.0,49531.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+326,16,512,18.0,49531.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train,False
+327,16,1024,13.3,19487.0,4044,1,Intel,integrated,Linux,business,train,False
+328,16,1024,13.3,24465.0,2500,1,Intel,integrated,Windows 11,ultrabook,train,False
+329,16,1024,13.6,26739.0,12200,1,Apple,integrated,macOS,ultrabook,train,False
+330,16,1024,14.0,13129.0,1415,3,AMD,integrated,DOS,ultrabook,train,False
+331,16,1024,14.0,16795.0,300,1,Intel,integrated,Windows 11,office,train,False
+332,16,1024,14.0,17517.0,1100,1,Intel,integrated,Linux,business,train,False
+333,16,1024,14.0,17672.0,1100,1,Intel,integrated,Linux,business,test,False
+334,16,1024,14.0,17834.0,1100,3,Intel,integrated,Windows 11,business,train,False
+335,16,1024,14.0,19475.0,4044,3,Intel,integrated,DOS,ultrabook,train,False
+336,16,1024,14.0,20123.0,1527,1,AMD,integrated,DOS,office,train,False
+337,16,1024,14.0,21884.0,1100,1,Intel,integrated,Windows 11,business,test,False
+338,16,1024,14.0,21884.0,1743,1,Intel,integrated,Windows 11,office,test,False
+339,16,1024,14.0,21884.0,1743,1,Intel,integrated,Windows 11,ultrabook,train,False
+340,16,1024,14.0,22695.0,933,1,Qualcomm,integrated,Windows 11,office,test,False
+341,16,1024,14.0,24465.0,1100,1,Intel,integrated,Windows 11,business,train,False
+342,16,1024,14.0,24465.0,2500,3,Intel,integrated,Windows 11,ultrabook,train,False
+343,16,1024,14.0,28089.0,2378,3,Intel,integrated,DOS,ultrabook,train,False
+344,16,1024,14.0,30748.0,3843,3,Intel,integrated,DOS,ultrabook,train,False
+345,16,1024,14.2,20021.0,500,3,Intel,integrated,DOS,office,test,False
+346,16,1024,14.2,24465.0,2500,3,Intel,integrated,DOS,office,train,False
+347,16,1024,14.2,26739.0,12200,1,Apple,integrated,macOS,ultrabook,train,False
+348,16,1024,15.3,19475.0,4044,3,Intel,integrated,Windows 11,ultrabook,test,False
+349,16,1024,15.3,23210.0,300,1,Intel,integrated,DOS,office,test,False
+350,16,1024,15.3,26739.0,12200,1,Apple,integrated,macOS,ultrabook,test,False
+351,16,1024,15.3,29973.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+352,16,1024,15.6,8914.0,500,1,AMD,integrated,DOS,office,train,False
+353,16,1024,15.6,12981.0,1743,1,Intel,integrated,DOS,office,test,False
+354,16,1024,15.6,14673.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+355,16,1024,15.6,16795.0,11937,1,Intel,discrete_nvidia,DOS,gaming,test,False
+356,16,1024,15.6,17571.0,1535,1,AMD,integrated,Windows 11,office,train,False
+357,16,1024,15.6,17801.0,500,1,AMD,integrated,DOS,office,train,True
+358,16,1024,15.6,18142.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+359,16,1024,15.6,23210.0,300,1,Intel,integrated,DOS,office,train,False
+360,16,1024,15.6,23998.0,9122,1,Intel,discrete_nvidia,DOS,gaming,test,False
+361,16,1024,15.6,23998.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+362,16,1024,15.6,23998.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+363,16,1024,15.6,24417.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+364,16,1024,15.6,24951.0,10752,1,Intel,discrete_nvidia,DOS,gaming,train,False
+365,16,1024,15.6,36447.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,False
+366,16,1024,15.6,36447.0,11937,1,Intel,discrete_nvidia,Windows 11,gaming,test,False
+367,16,1024,16.0,12692.0,786,3,AMD,integrated,DOS,ultrabook,train,False
+368,16,1024,16.0,15873.0,300,1,Intel,integrated,Windows 11,office,train,False
+369,16,1024,16.0,16133.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+370,16,1024,16.0,16795.0,300,1,Intel,integrated,DOS,office,train,False
+371,16,1024,16.0,16795.0,9122,1,Intel,discrete_nvidia,DOS,gaming,test,False
+372,16,1024,16.0,17571.0,1535,1,AMD,integrated,Windows 11,office,test,False
+373,16,1024,16.0,17834.0,1100,1,Intel,integrated,Linux,business,train,False
+374,16,1024,16.0,18050.0,1535,1,AMD,integrated,DOS,ultrabook,test,False
+375,16,1024,16.0,18050.0,1535,1,AMD,integrated,Windows 11,ultrabook,test,False
+376,16,1024,16.0,18142.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+377,16,1024,16.0,19299.0,1100,1,Intel,integrated,DOS,ultrabook,train,False
+378,16,1024,16.0,19487.0,4044,1,Intel,integrated,Linux,business,test,False
+379,16,1024,16.0,20021.0,2500,1,Intel,integrated,DOS,ultrabook,train,False
+380,16,1024,16.0,20188.0,1100,3,Intel,integrated,DOS,ultrabook,test,False
+381,16,1024,16.0,22164.0,500,1,AMD,integrated,Windows 11,office,test,False
+382,16,1024,16.0,22164.0,2303,1,AMD,integrated,Windows 11,office,train,False
+383,16,1024,16.0,23210.0,1743,1,Intel,integrated,Windows 11,office,train,False
+384,16,1024,16.0,23210.0,11937,1,Intel,discrete_nvidia,Windows 11,gaming,train,False
+385,16,1024,16.0,23670.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,False
+386,16,1024,16.0,23670.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+387,16,1024,16.0,23998.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+388,16,1024,16.0,24417.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train,False
+389,16,1024,16.0,24417.0,9122,1,Intel,discrete_nvidia,DOS,gaming,test,False
+390,16,1024,16.0,24417.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+391,16,1024,16.0,24946.0,2565,3,AMD,integrated,DOS,ultrabook,test,False
+392,16,1024,16.0,24946.0,11937,1,AMD,discrete_nvidia,DOS,office,test,False
+393,16,1024,16.0,25810.0,1743,1,Intel,integrated,DOS,office,test,False
+394,16,1024,16.0,25840.0,2500,1,Intel,integrated,Windows 11,ultrabook,train,False
+395,16,1024,16.0,26375.0,1100,1,Intel,integrated,Windows 11,business,test,False
+396,16,1024,16.0,27046.0,1743,1,Intel,integrated,DOS,office,train,False
+397,16,1024,16.0,27968.0,9122,1,AMD,discrete_nvidia,DOS,gaming,train,False
+398,16,1024,16.0,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+399,16,1024,16.0,29331.0,13564,1,AMD,discrete_nvidia,DOS,office,train,False
+400,16,1024,16.0,30748.0,3843,1,Intel,integrated,Windows 11,ultrabook,train,False
+401,16,1024,16.0,33404.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+402,16,1024,16.0,49531.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+403,16,1024,16.0,49531.0,16739,1,AMD,discrete_nvidia,DOS,gaming,test,False
+404,16,1024,16.0,55709.0,13564,3,Intel,discrete_nvidia,DOS,gaming,train,False
+405,16,1024,17.3,14673.0,1100,1,Intel,integrated,DOS,office,train,False
+406,16,1024,17.3,14917.0,1100,1,Intel,integrated,DOS,office,train,False
+407,16,1024,17.3,16795.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,False
+408,16,1024,17.3,18142.0,8125,1,Intel,discrete_nvidia,DOS,gaming,train,False
+409,16,1024,17.3,18142.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,False
+410,16,1024,17.3,18142.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+411,16,1024,17.3,22664.0,2281,1,AMD,integrated,DOS,office,train,False
+412,16,1024,17.3,22664.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+413,16,1024,17.3,23210.0,11937,1,Intel,discrete_nvidia,DOS,gaming,test,False
+414,16,1024,17.3,23998.0,8125,1,Intel,discrete_nvidia,DOS,gaming,test,False
+415,16,1024,17.3,23998.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,False
+416,16,1024,17.3,23998.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+417,16,1024,17.3,27968.0,9122,1,AMD,discrete_nvidia,DOS,gaming,test,False
+418,16,1024,17.3,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+419,16,1024,17.3,33404.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+420,16,1024,18.0,27968.0,9122,1,AMD,discrete_nvidia,DOS,gaming,train,False
+421,16,1024,18.0,27968.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+422,16,1024,18.0,47996.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+423,16,1024,18.0,49531.0,11937,1,AMD,discrete_nvidia,DOS,gaming,train,False
+424,16,1024,18.0,55709.0,21453,1,Intel,discrete_nvidia,DOS,gaming,train,False
+425,16,1024,18.0,58687.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+426,18,512,16.2,24787.0,24700,1,Apple,integrated,macOS,ultrabook,train,False
+427,24,512,14.0,18255.0,1415,3,AMD,integrated,Windows 11,ultrabook,train,False
+428,24,512,14.2,32703.0,11000,1,Apple,integrated,macOS,ultrabook,train,False
+429,24,512,15.3,19067.0,19000,1,Apple,integrated,macOS,ultrabook,train,False
+430,24,512,15.6,28995.0,11937,1,Intel,discrete_nvidia,DOS,gaming,test,False
+431,24,512,15.6,31589.0,9122,1,Intel,discrete_nvidia,DOS,gaming,train,False
+432,24,512,15.6,31589.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+433,24,512,16.2,32703.0,14000,1,Apple,integrated,macOS,ultrabook,train,False
+434,24,1024,14.2,48736.0,14200,1,Apple,integrated,macOS,ultrabook,test,False
+435,24,1024,16.0,20021.0,2500,1,Intel,integrated,Windows 11,ultrabook,test,False
+436,24,1024,16.0,26324.0,2565,3,AMD,integrated,DOS,office,train,False
+437,24,1024,16.2,48736.0,17000,1,Apple,integrated,macOS,ultrabook,test,False
+438,24,2048,14.2,48736.0,14200,1,Apple,integrated,macOS,ultrabook,test,False
+439,32,512,14.0,13129.0,1415,3,AMD,integrated,DOS,ultrabook,train,False
+440,32,512,14.0,13842.0,1743,1,Intel,integrated,DOS,business,train,False
+441,32,512,14.0,17571.0,1535,1,AMD,integrated,DOS,business,train,False
+442,32,512,14.0,17672.0,1100,1,Intel,integrated,DOS,business,test,False
+443,32,512,14.0,18142.0,1100,1,Intel,integrated,DOS,business,train,False
+444,32,512,14.0,18176.0,3388,1,Intel,integrated,Windows 11,business,test,False
+445,32,512,14.0,18864.0,4044,3,Intel,integrated,Windows 11,business,train,False
+446,32,512,14.0,20188.0,1100,3,Intel,integrated,Windows 11,ultrabook,train,False
+447,32,512,14.0,34194.0,1100,3,Intel,integrated,DOS,ultrabook,train,False
+448,32,512,15.3,18864.0,4044,3,Intel,integrated,Windows 11,business,train,False
+449,32,512,16.0,13780.0,1743,1,Intel,integrated,DOS,business,test,False
+450,32,512,16.0,16706.0,1100,1,Intel,integrated,DOS,business,train,False
+451,32,512,16.0,17571.0,1535,1,AMD,integrated,DOS,business,train,False
+452,32,512,16.0,22164.0,2303,1,AMD,integrated,DOS,business,train,True
+453,32,512,16.0,23998.0,1100,1,Intel,integrated,DOS,business,train,False
+454,32,512,16.0,49531.0,13564,1,AMD,discrete_nvidia,DOS,gaming,train,False
+455,32,1024,13.3,35961.0,1100,3,Intel,integrated,Windows 11,ultrabook,train,False
+456,32,1024,13.3,54901.0,11018,3,AMD,integrated,Windows 11,gaming,test,False
+457,32,1024,13.4,54901.0,11018,1,AMD,integrated,Windows 11,gaming,train,False
+458,32,1024,14.0,14673.0,1100,3,Intel,integrated,DOS,ultrabook,test,False
+459,32,1024,14.0,14673.0,1100,3,Intel,integrated,Windows 11,ultrabook,train,False
+460,32,1024,14.0,18142.0,1100,1,Intel,integrated,DOS,business,train,False
+461,32,1024,14.0,18255.0,1415,3,AMD,integrated,DOS,ultrabook,train,False
+462,32,1024,14.0,18255.0,1415,3,AMD,integrated,Windows 11,ultrabook,train,False
+463,32,1024,14.0,18864.0,4044,1,Intel,integrated,Windows 11,business,train,False
+464,32,1024,14.0,18864.0,4044,3,Intel,integrated,Windows 11,business,train,False
+465,32,1024,14.0,18864.0,4044,3,Intel,integrated,Windows 11,office,train,False
+466,32,1024,14.0,18864.0,4044,3,Intel,integrated,Windows 11,ultrabook,train,False
+467,32,1024,14.0,19283.0,4044,3,Intel,integrated,Windows 11,business,test,False
+468,32,1024,14.0,20021.0,2500,3,Intel,integrated,DOS,office,train,False
+469,32,1024,14.0,20188.0,1100,3,Intel,integrated,DOS,ultrabook,train,False
+470,32,1024,14.0,28089.0,2378,1,Intel,integrated,Windows 11,business,test,False
+471,32,1024,14.0,28119.0,6653,3,Intel,integrated,Windows 11,ultrabook,train,False
+472,32,1024,14.0,28160.0,3666,3,Qualcomm,integrated,Windows 11,ultrabook,train,False
+473,32,1024,14.0,29331.0,11937,3,AMD,discrete_nvidia,DOS,gaming,train,False
+474,32,1024,14.0,30748.0,3843,1,Intel,integrated,DOS,ultrabook,train,False
+475,32,1024,14.0,30748.0,3843,1,Intel,integrated,Windows 11,business,train,False
+476,32,1024,14.0,30748.0,3843,3,Intel,integrated,Windows 11,ultrabook,train,False
+477,32,1024,14.0,33673.0,6653,3,Intel,integrated,Windows 11,ultrabook,train,False
+478,32,1024,14.0,34194.0,3843,3,Intel,integrated,Windows 11,ultrabook,train,False
+479,32,1024,14.0,35961.0,1100,3,Intel,integrated,Windows 11,ultrabook,train,False
+480,32,1024,14.0,36401.0,1100,3,Intel,integrated,Windows 11,ultrabook,test,False
+481,32,1024,14.0,37085.0,811,3,Qualcomm,integrated,Windows 11,office,train,False
+482,32,1024,14.2,20021.0,500,3,Intel,integrated,DOS,office,train,False
+483,32,1024,14.2,24465.0,2500,3,Intel,integrated,DOS,office,train,False
+484,32,1024,14.2,24465.0,2500,3,Intel,integrated,DOS,ultrabook,train,False
+485,32,1024,14.6,20021.0,2500,3,Intel,integrated,Windows 11,ultrabook,train,False
+486,32,1024,14.6,24465.0,2500,3,Intel,integrated,Windows 11,ultrabook,train,False
+487,32,1024,14.6,27818.0,1100,3,Intel,integrated,Windows 11,ultrabook,train,False
+488,32,1024,15.1,29973.0,11937,3,Intel,discrete_nvidia,DOS,gaming,test,False
+489,32,1024,15.1,29973.0,13564,3,Intel,discrete_nvidia,DOS,gaming,train,False
+490,32,1024,15.1,43592.0,13564,3,Intel,discrete_nvidia,Windows 11,gaming,train,False
+491,32,1024,15.3,34140.0,9122,3,Intel,discrete_nvidia,Windows 11,ultrabook,train,False
+492,32,1024,15.3,58687.0,13564,3,Intel,discrete_nvidia,Windows 11,gaming,test,False
+493,32,1024,15.6,16795.0,300,1,Intel,integrated,DOS,office,train,False
+494,32,1024,15.6,29973.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+495,32,1024,16.0,17571.0,1535,1,AMD,integrated,DOS,business,train,False
+496,32,1024,16.0,18255.0,1415,1,AMD,integrated,DOS,ultrabook,test,False
+497,32,1024,16.0,20188.0,1100,3,Intel,integrated,DOS,ultrabook,train,False
+498,32,1024,16.0,20188.0,1100,3,Intel,integrated,Windows 11,office,test,False
+499,32,1024,16.0,23998.0,1100,1,Intel,integrated,DOS,business,train,False
+500,32,1024,16.0,23998.0,1100,1,Intel,integrated,Windows 11,business,train,False
+501,32,1024,16.0,23998.0,11937,1,Intel,discrete_nvidia,DOS,office,train,False
+502,32,1024,16.0,24946.0,13564,1,AMD,discrete_nvidia,DOS,gaming,test,False
+503,32,1024,16.0,28286.0,500,1,AMD,integrated,Windows 11,office,train,False
+504,32,1024,16.0,28286.0,500,1,AMD,integrated,Windows 11,ultrabook,train,False
+505,32,1024,16.0,29331.0,3335,3,AMD,integrated,Windows 11,ultrabook,train,False
+506,32,1024,16.0,29331.0,13564,1,AMD,discrete_nvidia,DOS,office,train,False
+507,32,1024,16.0,30748.0,3843,1,Intel,integrated,Windows 11,business,train,False
+508,32,1024,16.0,30748.0,8125,1,Intel,discrete_nvidia,Windows 11,ultrabook,train,False
+509,32,1024,16.0,30748.0,11937,3,Intel,discrete_nvidia,DOS,gaming,train,False
+510,32,1024,16.0,30748.0,13564,3,Intel,discrete_nvidia,DOS,gaming,train,False
+511,32,1024,16.0,31463.0,11937,3,AMD,discrete_nvidia,DOS,gaming,train,False
+512,32,1024,16.0,34194.0,8125,1,Intel,discrete_nvidia,Windows 11,ultrabook,train,False
+513,32,1024,16.0,34194.0,11937,1,Intel,discrete_nvidia,Windows 11,ultrabook,test,False
+514,32,1024,16.0,34941.0,11937,3,AMD,discrete_nvidia,Windows 11,gaming,train,False
+515,32,1024,16.0,34941.0,16739,3,AMD,discrete_nvidia,Windows 11,gaming,train,False
+516,32,1024,16.0,35961.0,1100,3,Intel,integrated,Windows 11,office,test,False
+517,32,1024,16.0,35961.0,13564,3,Intel,discrete_nvidia,DOS,gaming,test,False
+518,32,1024,16.0,35961.0,16739,3,Intel,discrete_nvidia,DOS,gaming,train,False
+519,32,1024,16.0,35961.0,24483,3,Intel,discrete_nvidia,Windows 11,gaming,train,False
+520,32,1024,16.0,43592.0,13564,1,Intel,discrete_nvidia,Windows 11,gaming,train,False
+521,32,1024,16.0,47996.0,16739,1,Intel,discrete_nvidia,DOS,gaming,test,False
+522,32,1024,16.0,47996.0,21453,1,Intel,discrete_nvidia,Windows 11,gaming,train,False
+523,32,1024,16.0,49531.0,16739,1,AMD,discrete_nvidia,DOS,gaming,train,False
+524,32,1024,16.0,49531.0,21453,1,AMD,discrete_nvidia,DOS,gaming,train,False
+525,32,1024,16.0,55709.0,16739,3,Intel,discrete_nvidia,DOS,gaming,train,False
+526,32,1024,17.0,55709.0,16739,1,Intel,discrete_nvidia,DOS,gaming,train,False
+527,32,1024,17.0,55709.0,21453,1,Intel,discrete_nvidia,DOS,gaming,train,False
+528,32,1024,17.3,23210.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+529,32,1024,17.3,23670.0,11937,1,Intel,discrete_nvidia,DOS,gaming,train,False
+530,32,1024,17.3,23998.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+531,32,1024,17.3,33404.0,11937,1,Intel,discrete_nvidia,DOS,gaming,test,False
+532,32,1024,17.3,33404.0,13564,1,Intel,discrete_nvidia,DOS,gaming,test,False
+533,32,1024,17.3,36447.0,13564,1,Intel,discrete_nvidia,DOS,gaming,train,False
+534,32,1024,18.0,18255.0,500,1,AMD,integrated,DOS,office,train,False
+535,32,1024,18.0,18255.0,1415,1,AMD,integrated,DOS,office,train,False
+536,32,1024,18.0,27968.0,13564,1,AMD,discrete_nvidia,DOS,gaming,test,False
+537,32,1024,18.0,55709.0,21453,1,Intel,discrete_nvidia,DOS,gaming,train,False
+538,32,1024,18.0,58687.0,13564,1,Intel,discrete_nvidia,DOS,gaming,test,False
+539,32,1024,18.0,58687.0,16739,1,Intel,discrete_nvidia,DOS,gaming,test,False
+540,32,1024,18.0,58687.0,21453,1,Intel,discrete_nvidia,DOS,gaming,train,False
+541,32,2048,14.0,18864.0,4044,3,Intel,integrated,Windows 11,business,train,False
+542,32,2048,14.0,28119.0,6653,3,Intel,integrated,Windows 11,ultrabook,test,False
+543,32,2048,14.0,36401.0,1100,3,Intel,integrated,Windows 11,ultrabook,train,False
+544,32,2048,16.0,28286.0,500,1,AMD,integrated,Windows 11,office,train,False
+545,32,2048,16.0,29331.0,3335,3,AMD,integrated,Windows 11,ultrabook,train,False
+546,32,2048,16.0,58687.0,21453,3,Intel,discrete_nvidia,Windows 11,gaming,train,False
+547,32,2048,16.0,58687.0,24483,3,Intel,discrete_nvidia,Windows 11,gaming,train,False
+548,36,1024,16.2,36225.0,15200,1,Apple,integrated,macOS,ultrabook,train,False
+549,36,1024,16.2,38391.0,18400,1,Apple,integrated,macOS,ultrabook,train,False
+550,36,2048,16.2,57513.0,24500,1,Apple,integrated,macOS,ultrabook,train,False
+551,48,512,16.2,32703.0,14000,1,Apple,integrated,macOS,ultrabook,test,False
+552,48,1024,16.0,44659.0,811,3,Qualcomm,integrated,Windows 11,office,train,False
+553,48,1024,16.0,44659.0,3666,3,Qualcomm,integrated,Windows 11,ultrabook,train,False
+554,48,1024,16.2,48736.0,17000,1,Apple,integrated,macOS,ultrabook,train,False
+555,48,2048,16.2,57513.0,29000,1,Apple,integrated,macOS,ultrabook,train,False
+556,64,1024,13.3,54901.0,11018,3,AMD,integrated,Windows 11,gaming,test,False
+557,64,1024,16.0,34941.0,21453,3,AMD,discrete_nvidia,Windows 11,gaming,train,False
+558,64,2048,14.2,36225.0,15200,1,Apple,integrated,macOS,ultrabook,train,False
