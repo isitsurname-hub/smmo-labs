@@ -1,0 +1,4 @@
+data/raw/data_banknote_authentication.txt -text
+*.csv text eol=lf
+*.ipynb text eol=lf
+*.html text eol=lf

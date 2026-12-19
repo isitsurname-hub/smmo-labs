@@ -1,0 +1,2 @@
+gamma,step_fraction,min_points,stability_tol,delta_fraction,max_iter,seed,q_min,q_max,preliminary,zones,k,coverage,overlap,outside,largest,failures,residual,sil,seconds
+0.95,0.1,10,0.1,0.1,100,42,-5,5,69,43,43,0.4934402332361516,0.0058309037900874635,0.5065597667638484,37,0,0,0.501151229282413,0.11047260000009373
