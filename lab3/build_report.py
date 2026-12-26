@@ -1,17 +1,11 @@
 """Пересчёт в новом процессе ядра и локальный HTML без JavaScript и CDN."""
 from pathlib import Path
-import base64
-import html
-import io
 import os
-import re
 import sys
 import tempfile
 
 import mistune
 import nbformat
-from matplotlib.mathtext import math_to_image
-from matplotlib.font_manager import FontProperties
 from nbclient import NotebookClient
 from jupyter_client import KernelManager
 
@@ -19,56 +13,33 @@ ROOT = Path(__file__).resolve().parent
 FILE = ROOT/'report.ipynb'
 MARKDOWN = mistune.create_markdown(escape=False, plugins=['table'])
 CSS = """
-body{margin:auto;max-width:1080px;padding:1.4rem 3%;font:17px/1.53 'Segoe UI',sans-serif;color:#193452}
-a{color:#095b95} h2{margin-top:2em;border-top:2px solid #007b71;padding-top:1em}
-h3{margin-top:1.6em;color:#007068}img{max-width:100%;height:auto}img.formula{vertical-align:middle}
-img.display{display:block;margin:1.2em auto}
-pre{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-pre.code{border-left:3px solid #7d97b8;padding:12px;background:#f2f6fa}
-table{border-collapse:collapse;font-size:15px;margin:1em auto;font-variant-numeric:tabular-nums}
-td,th{padding:.32em .55em;border-bottom:1px solid #dfe8ef}
-tr:nth-child(even){background:#f1f6fa}th{background:#e5f1f3}table.dataframe{text-align:right}
-.output{text-align:center}.output pre{text-align:left}
-@media print{img,tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}}
+body{margin:0 auto;max-width:1150px;padding:28px 4% 66px;font:17px/1.5 "Segoe UI",Arial,sans-serif;color:#182e40}
+h1,h2,h3{line-height:1.22;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(27px,3.5vw,42px);margin:.2em 0}
+body>p{margin:.45em 0;color:#41586a;font-size:19px}
+body>p:first-of-type{font-size:16px;letter-spacing:.04em;color:#00675d;font-weight:600}
+h2{font-size:clamp(23px,2.4vw,29px);border-top:1px solid #a9bdc9;padding-top:22px;margin:38px 0 12px}
+h3{font-size:23px;color:#00675d;margin:30px 0 6px}
+@media print{img,figure,tr,.eq,.piece{break-inside:avoid}h2,h3{break-after:avoid}}
 """
 
 
-def markdown(source):
-    images=[]
-    def formula(match):
-        expr=match.group()
-        block=expr.startswith('$$')
-        buf=io.BytesIO()
-        math_to_image('$'+expr.strip('$')+'$',buf,format='svg',
-                      prop=FontProperties(size=15 if block else 13),color='#193452')
-        uri=base64.b64encode(buf.getvalue()).decode()
-        css='display' if block else 'formula'
-        images.append(f'<img class="{css}" alt="{html.escape(expr)}" src="data:image/svg+xml;base64,{uri}">')
-        return f'MATHPLACE{len(images)}END'
-    body=MARKDOWN(re.sub(r'\$\$[^\$]+\$\$|\$[^\$\n]+\$',formula,source))
-    for j,img in enumerate(images,1):
-        body=body.replace(f'MATHPLACE{j}END',img)
-    return body
-
-
 def render(book):
-    pages=['<!doctype html><html lang="ru"><meta charset="utf-8"><title>СММО · MACS №65</title>',
-           '<style>'+CSS+'</style><body>']
+    from src.layout import STYLE
+    pages=['<!doctype html><html lang="ru"><head><meta charset="utf-8">',
+           '<meta name="viewport" content="width=device-width, initial-scale=1">',
+           '<title>ЛР №3. Кластерный анализ изображений банкнот</title>',
+           '<style>'+CSS+STYLE+'</style></head><body>']
     for cell in book.cells:
         if cell.cell_type=='markdown':
-            pages.append(markdown(cell.source))
+            pages.append(MARKDOWN(cell.source))
             continue
-        pages.append('<pre class="code">'+html.escape(cell.source)+'</pre>')
         for item in cell.outputs:
-            data=item.get('data',{})
-            if 'image/png' in data:
-                val='<img alt="Рисунок" src="data:image/png;base64,'+data['image/png']+'">'
-            elif 'text/html' in data and '<table' in data['text/html']:
-                val=data['text/html']
-            else:
-                val='<pre>'+html.escape(item.get('text',data.get('text/plain','')))+'</pre>'
-            pages.append('<div class="output">'+val+'</div>')
-    (ROOT/'report.html').write_text('\n'.join(pages+['</body></html>']),encoding='utf-8')
+            if item.output_type!='display_data' or 'text/html' not in item.data:
+                raise ValueError(f'Неожиданный вывод в ячейке {cell.execution_count}')
+            value=item.data['text/html']
+            pages.append(value.removeprefix('<style>'+STYLE+'</style>'))
+    (ROOT/'report.html').write_text('\n'.join(pages+['</body></html>']),encoding='utf-8',newline='\n')
 
 
 def run():

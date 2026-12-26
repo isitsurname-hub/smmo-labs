@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1180" width="700" height="1180">
+<defs><marker id="end" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path d="M0 0L10 4L0 8Z"/></marker></defs>
+<g font-family="Arial, sans-serif" font-size="17" text-anchor="middle">
+<rect x="1" y="1" width="698" height="1178" fill="white" stroke="black"/>
+<text x="130" y="24.78" font-size="17">1</text>
+<text x="350" y="24.78" font-size="17">2</text>
+<text x="570" y="24.78" font-size="17">3</text>
+<text x="22" y="62.78" font-size="17">A</text>
+<ellipse cx="350" cy="57" rx="87.0" ry="23.0" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="62.78" font-size="17">Начало</text>
+<path d="M350 80V115" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="22" y="166.78" font-size="17">B</text>
+<polygon points="239.0,161 350,115.0 461.0,161 350,207.0" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="156.78" font-size="17">Есть ещё</text>
+<text x="350" y="176.78" font-size="17">центры?</text>
+<path d="M461 161H482" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="460" y="146.44" font-size="16">Нет</text>
+<rect x="482.0" y="128.0" width="176" height="66" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="570" y="156.94" font-size="16">Убрать дубликаты</text>
+<text x="570" y="175.94" font-size="16">состава по ρ и ID</text>
+<path d="M570 194V243" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<ellipse cx="570" cy="269" rx="77.0" ry="26.0" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="570" y="274.44" font-size="16">Конец</text>
+<path d="M350 207V242" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="373" y="229.94" font-size="16">Да</text>
+<text x="22" y="274.78" font-size="17">C</text>
+<rect x="226.0" y="242.0" width="248" height="54" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="264.78" font-size="17">Взять центр c</text>
+<text x="350" y="284.78" font-size="17">Очистить список вариантов</text>
+<path d="M350 296V332" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="22" y="360.78" font-size="17">D</text>
+<rect x="228.0" y="332.0" width="244" height="46" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="360.78" font-size="17">Взять следующий q</text>
+<path d="M350 378V408" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="22" y="440.78" font-size="17">E</text>
+<rect x="226.0" y="408.0" width="248" height="54" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="430.78" font-size="17">По всему X найти состав,</text>
+<text x="350" y="450.78" font-size="17">N<tspan dy="4" font-size="13">q</tspan><tspan dy="-4">​</tspan>, объём и плотность</text>
+<path d="M350 462V490" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="22" y="532.78" font-size="17">F</text>
+<polygon points="245.0,527 350,490.0 455.0,527 350,564.0" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="532.78" font-size="17">N<tspan dy="4" font-size="13">q</tspan><tspan dy="-4">​</tspan> = 0?</text>
+<path d="M245 527H130V803" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="190" y="518.44" font-size="16">Да</text>
+<path d="M350 564V594" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="373" y="584.44" font-size="16">Нет</text>
+<text x="22" y="626.78" font-size="17">G</text>
+<rect x="223.0" y="594.0" width="254" height="54" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="616.78" font-size="17">Вычислить центр тяжести</text>
+<text x="350" y="636.78" font-size="17">и смещение относительно c</text>
+<path d="M350 648V679" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="22" y="733.78" font-size="17">H</text>
+<polygon points="225.0,728 350,679.0 475.0,728 350,777.0" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="723.78" font-size="17">N<tspan dy="4" font-size="13">q</tspan><tspan dy="-4">​</tspan> ≥ N<tspan dy="4" font-size="13">min</tspan></text>
+<text x="350" y="743.78" font-size="17">и сдвиг ≤ τ?</text>
+<path d="M225 728H130" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="182" y="718.44" font-size="16">Нет</text>
+<rect x="53.0" y="803.0" width="154" height="56" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="130" y="836.44" font-size="16">Пропустить q</text>
+<path d="M350 777V808" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="373" y="797.94" font-size="16">Да</text>
+<text x="22" y="836.78" font-size="17">I</text>
+<rect x="229.0" y="808.0" width="242" height="46" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="836.78" font-size="17">Сохранить вариант</text>
+<path d="M350 854V885" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="22" y="929.78" font-size="17">J</text>
+<polygon points="240.0,924 350,885.0 460.0,924 350,963.0" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="929.78" font-size="17">Остались q?</text>
+<path d="M130 859V924H240" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<path d="M460 924H570V355H472" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="503" y="914.44" font-size="16">Да</text>
+<path d="M350 963V991" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="373" y="982.44" font-size="16">Нет</text>
+<text x="22" y="1041.78" font-size="17">K</text>
+<polygon points="227.0,1036 350,991.0 473.0,1036 350,1081.0" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="1031.78" font-size="17">Есть допустимые</text>
+<text x="350" y="1051.78" font-size="17">размеры?</text>
+<path d="M227 1036H194" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="212" y="1021.44" font-size="16">Нет</text>
+<rect x="66" y="1008" width="128" height="56" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="130" y="1031.94" font-size="16">Пропустить</text>
+<text x="130" y="1050.94" font-size="16">центр</text>
+<path d="M350 1081V1107" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<text x="373" y="1099.44" font-size="16">Да</text>
+<text x="22" y="1139.78" font-size="17">L</text>
+<rect x="223.0" y="1107.0" width="254" height="54" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="350" y="1129.78" font-size="17">Зафиксировать зону</text>
+<text x="350" y="1149.78" font-size="17">с наибольшей плотностью</text>
+<path d="M223 1134H40V161H239" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+<path d="M66 1036H40" fill="none" stroke="black" stroke-width="1.5" marker-end="url(#end)"/>
+</g></svg>

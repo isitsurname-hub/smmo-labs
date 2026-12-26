@@ -1,6 +1,7 @@
 """Независимые проверки артефактов. Запуск после пересчёта отчёта."""
 import base64
 import re
+from xml.etree import ElementTree as ET
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -62,6 +63,22 @@ def verify_runs():
     sums=t.groupby('config')[['coverage','sil']].median()
     pool=sums[sums.coverage>=sums.coverage.max()-.05]
     assert list(pool.index)==[6,8] and pool.sil.idxmax()==6
+    summary=read('summary')
+    assert set(t.seed)=={42,7,17,73,101} and (t.groupby('config').size()==5).all()
+    assert len(summary)==15 and summary.valid.min()>=4
+    assert len(read('stability'))==150
+    assert np.isclose(summary.coverage.max()-.05,.559329,atol=1e-6)
+    final=read('final/objects')
+    assert [(final['count']==1).sum(),(final['count']>1).sum(),(final['count']==0).sum()]==[669,8,695]
+    order=read('order').index
+    assert order.sort_values().equals(X.index)
+    ordered=final.loc[order,'label']
+    assert ordered.iloc[:677].min()>=0 and ordered.iloc[:677].is_monotonic_increasing
+    assert (ordered.iloc[677:]==-1).all()
+    zones=read('final/zones')
+    assert len(zones)==43 and (zones.q.abs()==5).sum()==15
+    assert np.isclose(sums.loc[6,'coverage'],.564869,atol=1e-6)
+    assert np.isclose(t.query('config==6 and seed==42').sil.item(),.501151229282413)
     raw=pd.read_csv(ROOT/'data/raw/data_banknote_authentication.txt',header=None)
     np.testing.assert_allclose(raw.iloc[:,:4],X)
     cat=raw.iloc[:,4].to_numpy()
@@ -73,6 +90,7 @@ def verify_runs():
             np.testing.assert_array_equal(y,read('final/objects').label)
             np.testing.assert_array_equal(c,read('uci_counts'))
             np.testing.assert_allclose(c.div(c.sum(axis=1),axis=0),read('uci_shares'))
+            assert (c.drop(-1).max(axis=1).sum(),row.covered)==(672,677)
             assert c.loc[66].tolist()==[5,7] and c.loc[-1].tolist()==[378,317]
         a=c.drop(-1)
         assert (a.min(axis=1)==0).sum()==row.pure and len(a)==row.groups
@@ -137,17 +155,58 @@ def verify_notebook():
     outputs=[o for c in code for o in c.outputs]
     assert all(c.outputs for c in code)
     assert not any(o.output_type=='error' or o.get('name')=='stderr' for o in outputs)
-    imgs={base64.b64decode(o.data['image/png']) for o in outputs if 'image/png' in o.get('data',{})}
-    assert imgs=={p.read_bytes() for p in [ROOT/'assets/mandel_65.png',*OUT.glob('figures/*.png')]}
+    assert all(o.output_type=='display_data' and 'text/html' in o.data for o in outputs)
+    fragments=[o.data['text/html'].split('</style>')[-1] for o in outputs]
     site=(ROOT/'report.html').read_text(encoding='utf8')
-    assert 'Traceback' not in site and '<script' not in site and 'MATHPLACE' not in site
-    assert site.count('data:image/png;base64,')==len(imgs)
+    assert not re.search(r'<(?:pre|code|script|nav)\b|Traceback|MATHPLACE|Жаккар|Jaccard',site,re.I)
+    assert all(part in site for part in fragments)
+    assert re.findall(r'<h2>(\d+)\.',site)==list(map(str,range(1,12)))
+    assert re.findall(r'<h3>([\d.]+) ',site)==['6.1.','6.2.','6.3.']
+    assert site.count('class="pick"')==1
+    images=re.findall(r'<img src="data:image/([^;]+);base64,([^"]+)"',site)
+    assert len(images)==site.count('<img') and len(images)>0
+    files={'png':[], 'svg+xml':[]}
+    for fmt,encoded in images:
+        blob=base64.b64decode(encoded,validate=True)
+        files[fmt].append(blob)
+        if fmt=='svg+xml':
+            svg=ET.fromstring(blob)
+            assert svg.tag=='{http://www.w3.org/2000/svg}svg' and 'viewBox' in svg.attrib
+    # Только рисунки текущего макета. Старые PNG не включаются при экспорте.
+    charts='hist matrices sensitivity tradeoff membership projection sizes ordered classes'.split()
+    expected=[ROOT/'assets/mandel_65.png',*[OUT/'figures'/(x+'.png') for x in charts]]
+    assert len(files['png'])==len(expected)
+    assert set(files['png'])=={f.read_bytes() for f in expected}
+    for i in [1,2]:
+        flow=(ROOT/'assets'/f'flow{i}.svg').read_bytes()
+        assert files['svg+xml'].count(flow)==1
+        g=ET.fromstring(flow)
+        texts=[v.text for v in g.findall('.//{*}text')]
+        assert texts[:3]==['1','2','3']
+        assert texts.count('Да')==texts.count('Нет')==len(g.findall('.//{*}polygon'))
+        # Метки совпадают с центрами блоков. У первой рамки нет координат.
+        centers=set()
+        for block in g.findall('.//{*}rect')[1:]:
+            centers.add(tuple(float(block.get(k))+float(block.get(d))/2
+                              for k,d in [('x','width'),('y','height')]))
+        for block in g.findall('.//{*}ellipse'):
+            centers.add((float(block.get('cx')),float(block.get('cy'))))
+        for block in g.findall('.//{*}polygon'):
+            points=np.array([list(map(float,pt.split(','))) for pt in block.get('points').split()])
+            centers.add(tuple(points.mean(axis=0)))
+        labels=[v for v in g.findall('.//{*}text') if v.get('x')=='22']
+        assert [v.text for v in labels]==list('ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:len(labels)])
+        np.testing.assert_allclose(sorted({x for x,_ in centers}),[130,350,570])
+        np.testing.assert_allclose(sorted({y for _,y in centers}),
+                                   [float(v.get('y'))-.34*float(v.get('font-size')) for v in labels])
+        assert len(g.findall('.//{*}ellipse'))==2
+    assert 'https://archive.ics.uci.edu/dataset/267/banknote+authentication' in site
     for link in re.findall(r'href="([^"]+)"',site):
         if link.startswith('#'):
             assert site.count('id="'+link[1:]+'"')==1,link
         elif not link.startswith('https://'):
             assert (ROOT/link).is_file(),link
-    print(len(code),'ячеек,',len(imgs),'рисунков, все локальные ссылки проверены')
+    print(len(code),'ячеек,',len(images),'изображений с формулами, все локальные ссылки проверены')
 
 
 if __name__=='__main__':
